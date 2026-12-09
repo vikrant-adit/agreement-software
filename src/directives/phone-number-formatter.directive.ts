@@ -8,8 +8,9 @@ import { NgControl } from '@angular/forms';
 export class PhoneNumberFormatterDirective {
   constructor(private ngControl: NgControl) {}
 
-  @HostListener('input', ['$event.target.value'])
-  onInput(value: string): void {
+  @HostListener('input', ['$event'])
+  onInput(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
     const cleaned = value.replace(/\D+/g, ''); // Remove non-numeric characters
     const formatted = cleaned.replace(
       /^(\d{0,3})(\d{0,3})(\d{0,4}).*/,
