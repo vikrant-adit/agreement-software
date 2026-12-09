@@ -1,273 +1,320 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component, OnInit,  ElementRef, AfterViewInit, QueryList, ViewChildren, OnDestroy } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import {  ReactiveFormsModule,  FormsModule,  FormGroup,  FormBuilder, FormArray,} from '@angular/forms';
 
-interface HardwareItem {
-  id: number;
-  location_name: string;
-  adit_voice_hardware: boolean;
-  adit_pay_hardware: boolean;
-  package_type: string;
-  grandstream_grp2616_qty: number;
-  grandstream_grp2613_qty: number;
-  grandstream_dp720_qty: number;
-  grp_2616_wall_mount_qty: number;
-  grp_2613_wall_mount_qty: number;
-  headset_adapter_qty: number;
-  bbpos_wispos_qty: number;
-  bbpos_edock_qty: number;
-  granstrem_grp_2613_type: number; // 100 for new, 80 for used
-  granstrem_dp_720_type: number; // 100 for new, 80 for used
-  hardware_total: number;
-}
+declare var google: any;
 
 @Component({
-  selector: 'app-hardware-order',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
+  selector: 'app-practice-form',
   templateUrl: './view.html',
-  styles: [`
-    .hardware-order-container {
-      width: 100%;
-      overflow-x: auto;
-    }
+  styleUrls: ['./view.scss'],
+  standalone: true,
+  imports:[
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatTabsModule,
+    MatDividerModule,
+    MatTooltipModule,
+    ReactiveFormsModule,
+    FormsModule,
     
-    .table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    
-    .table th,
-    .table td {
-      padding: 8px;
-      text-align: center;
-      border: 1px solid #ddd;
-      vertical-align: middle;
-    }
-    
-    .table th {
-      background-color: #f8f9fa;
-      font-weight: bold;
-    }
-    
-    .prdctble-countr {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    
-    .prdctble-countr input {
-      width: 60px;
-      text-align: center;
-      border: 1px solid #ddd;
-      padding: 4px;
-    }
-    
-    .qtyminus,
-    .qtyplus {
-      cursor: pointer;
-      padding: 4px 8px;
-      background-color: #f8f9fa;
-      border: 1px solid #ddd;
-      border-radius: 3px;
-      user-select: none;
-    }
-    
-    .qtyminus:hover,
-    .qtyplus:hover {
-      background-color: #e9ecef;
-    }
-    
-    .blankinfo-field {
-      opacity: 0.5;
-      pointer-events: none;
-    }
-    
-    .green_color {
-      color: #28a745;
-    }
-    
-    .pkgadvonly {
-      display: none;
-    }
-    
-    .form-check-input {
-      margin: 0;
-    }
-    
-    .locpackagetbl-slect {
-      margin-left: 10px;
-    }
-    
-    .locpackagetbl-slect select {
-      padding: 2px 5px;
-      border: 1px solid #ddd;
-    }
-  `]
+  ]
 })
-export class HardwareOrderComponent implements OnInit {
-  table_arr: HardwareItem[] = [];
-  promotion_type: string = '';
-  hardware_credit: number = 500; // Default hardware credit
-  hardware_subtotal: number = 0;
-  selectedGrp2613Type: string = 'New';
-  selectedDp720Type: string = 'New';
+export class PracticeFormComponent implements OnInit, AfterViewInit, OnDestroy {
+  practiceData!: FormGroup;
+  
+  @ViewChildren('practiceNameInput') practiceNameInputs!: QueryList<ElementRef>;
+  
+  private autocompleteInstances: any[] = [];
+  private currentPlaceId: string = '';
+  private gmbName: string = '';
+  private gmbAddress: string = '';
+  private gmbRating: number = 0;
+  private gmbReviews: number = 0;
+  private gmbWebsite: string = '';
+  private viewChildrenSubscription?: Subscription;
+
+  constructor(private fb: FormBuilder) {}
 
   ngOnInit() {
-    this.initializeData();
-    this.calculateTotal();
+    this.initializeForm();
   }
 
-  initializeData() {
-    // Initialize with default data if table_arr is empty
-    if (this.table_arr.length === 0) {
-      this.table_arr = [
-        {
-          id: 1,
-          location_name: 'Default Location',
-          adit_voice_hardware: false,
-          adit_pay_hardware: false,
-          package_type: 'Standard',
-          grandstream_grp2616_qty: 2,
-          grandstream_grp2613_qty: 0,
-          grandstream_dp720_qty: 0,
-          grp_2616_wall_mount_qty: 0,
-          grp_2613_wall_mount_qty: 0,
-          headset_adapter_qty: 0,
-          bbpos_wispos_qty: 0,
-          bbpos_edock_qty: 0,
-          granstrem_grp_2613_type: 100,
-          granstrem_dp_720_type: 100,
-          hardware_total: 0
-        }
-      ];
-    }
-  }
-
-  checkValueVH(item: HardwareItem, index: number) {
-    // Handle voice hardware checkbox change
-    if (!item.adit_voice_hardware) {
-      // Reset voice hardware quantities when unchecked
-      item.grandstream_grp2616_qty = 2;
-      item.grandstream_grp2613_qty = 0;
-      item.grandstream_dp720_qty = 0;
-      item.grp_2616_wall_mount_qty = 0;
-      item.grp_2613_wall_mount_qty = 0;
-      item.headset_adapter_qty = 0;
-    }
-    this.calculateTotal();
-  }
-
-  checkValuePH(item: HardwareItem, index: number) {
-    // Handle payment hardware checkbox change
-    if (!item.adit_pay_hardware) {
-      // Reset payment hardware quantities when unchecked
-      item.bbpos_wispos_qty = 0;
-      item.bbpos_edock_qty = 0;
-    }
-    this.calculateTotal();
-  }
-
-  increaseQuantity(item: HardwareItem, field: keyof HardwareItem, max: number) {
-    const currentValue = item[field] as number;
-    if (currentValue < max) {
-      (item[field] as number) = currentValue + 1;
-      this.calculateTotal();
-    }
-  }
-
-  decreaseQuantity(item: HardwareItem, field: keyof HardwareItem, min: number) {
-    const currentValue = item[field] as number;
-    if (currentValue > min) {
-      (item[field] as number) = currentValue - 1;
-      this.calculateTotal();
-    }
-  }
-
-  calculateTotal() {
-    this.hardware_subtotal = 0;
+  ngAfterViewInit() {
+    // Wait for the view to be fully rendered and ViewChildren to be populated
+    setTimeout(() => {
+      this.initializeAllAutocomplete();
+    }, 100);
     
-    this.table_arr.forEach(item => {
-      // Calculate hardware total for each item (you'll need to implement pricing logic)
-      item.hardware_total = this.calculateItemTotal(item);
-      
-      // Calculate remaining amount after hardware credit
-      let remainingAmount = 0;
-      if (item.package_type !== 'Adit Lite') {
-        remainingAmount = Math.max(0, item.hardware_total - this.hardware_credit);
-      } else {
-        remainingAmount = item.hardware_total;
+    // Also listen for changes in the QueryList
+    this.viewChildrenSubscription = this.practiceNameInputs.changes.subscribe(() => {
+      setTimeout(() => {
+        this.initializeAllAutocomplete();
+      }, 100);
+    });
+  }
+
+  ngOnDestroy() {
+    // Clean up autocomplete instances
+    this.autocompleteInstances.forEach(instance => {
+      if (instance) {
+        google.maps.event.clearInstanceListeners(instance);
       }
+    });
+    
+    // Clean up subscription
+    if (this.viewChildrenSubscription) {
+      this.viewChildrenSubscription.unsubscribe();
+    }
+  }
+
+  private initializeForm() {
+    this.practiceData = this.fb.group({
+      locations: this.fb.array([
+        this.createLocationFormGroup()
+      ])
+    });
+  }
+
+  private createLocationFormGroup(): FormGroup {
+    return this.fb.group({
+      practice_name: [''],
+      website_url: [''],
+      practice_phone: [''],
+      practice_city: [''],
+      location_name: [''],
+      practice_state: [''],
+      practice_address1: [''],
+      practice_address2: [''],
+      practice_zip: [''],
+      practice_country: [''],
+      current_place_id: [''],
+      gmb_name: [''],
+      gmb_rating: [''],
+      gmb_reviews: [''],
+      gmb_address: [''],
+      searchLocation_lat: [''],
+      searchLocation_lng: ['']
+    });
+  }
+
+  get locations(): FormArray {
+    return this.practiceData.get('locations') as FormArray;
+  }
+
+  private initializeAllAutocomplete() {
+    // Check if practiceNameInputs is available and has elements
+    if (!this.practiceNameInputs || this.practiceNameInputs.length === 0) {
+      console.warn('No practice name inputs found');
+      return;
+    }
+
+    // Initialize autocomplete for all existing practice name inputs
+    this.practiceNameInputs.forEach((inputRef, index) => {
+      // Only initialize if not already initialized
+      if (!this.autocompleteInstances[index]) {
+        this.initAutocompleteForInput(inputRef, index);
+      }
+    });
+  }
+
+  private initAutocompleteForInput(inputRef: ElementRef, index: number) {
+    if (!inputRef || !inputRef.nativeElement) {
+      console.error('Input element not found for index:', index);
+      return;
+    }
+
+    const input = inputRef.nativeElement;
+    
+    // Check if input is actually an HTMLInputElement
+    if (!(input instanceof HTMLInputElement)) {
+      console.error('Element is not an HTMLInputElement:', input);
+      return;
+    }
+
+    // Check if Google Maps API is loaded
+    if (typeof google === 'undefined' || !google.maps || !google.maps.places) {
+      console.error('Google Maps API not loaded');
+      return;
+    }
+
+    try {
+      const autocomplete = new google.maps.places.Autocomplete(input);
       
-      this.hardware_subtotal += remainingAmount;
-    });
-  }
-
-  calculateItemTotal(item: HardwareItem): number {
-    // Implement your pricing logic here
-    // This is a placeholder - you'll need to add actual pricing
-    let total = 0;
-    
-    // Example pricing (replace with actual prices)
-    total += item.grandstream_grp2616_qty * 100; // $100 per GRP 2616
-    total += item.grandstream_grp2613_qty * (item.granstrem_grp_2613_type === 100 ? 80 : 64); // New vs Used
-    total += item.grandstream_dp720_qty * (item.granstrem_dp_720_type === 100 ? 60 : 48); // New vs Used
-    total += item.grp_2616_wall_mount_qty * 25;
-    total += item.grp_2613_wall_mount_qty * 25;
-    total += item.headset_adapter_qty * 40;
-    total += item.bbpos_wispos_qty * 200;
-    total += item.bbpos_edock_qty * 50;
-    
-    return total;
-  }
-
-  getHardwareCreditText(item: HardwareItem): string {
-    if (item.package_type === 'Adit Lite') {
-      return `$0 / $0`;
+      // Set component restrictions to US and Canada
+      autocomplete.setComponentRestrictions({'country': ['us', 'ca']});
+      
+      // Store the autocomplete instance
+      this.autocompleteInstances[index] = autocomplete;
+      
+      // Add listener for place changed event
+      autocomplete.addListener('place_changed', () => {
+        this.handlePlaceChanged(index, autocomplete);
+      });
+    } catch (error) {
+      console.error('Error initializing autocomplete:', error);
     }
-    
-    const hardwareCreditUsed = Math.min(item.hardware_total, this.hardware_credit);
-    return `$${hardwareCreditUsed} / $${this.hardware_credit}`;
   }
 
-  getLocationTotal(item: HardwareItem): number {
-    if (item.package_type === 'Adit Lite') {
-      return item.hardware_total;
+  private handlePlaceChanged(index: number, autocomplete: any) {
+    const place = autocomplete.getPlace();
+    
+    if (!place || !place.place_id) {
+      return;
     }
-    
-    return Math.max(0, item.hardware_total - this.hardware_credit);
+
+    // Get the specific location form group
+    const locationFormGroup = this.locations.at(index) as FormGroup;
+    this.updateLocationFormGroup(locationFormGroup, place);
   }
 
-  // Method to add new location
+  // Method to initialize autocomplete for a specific location index
+  initAutocompleteForLocation(index: number, inputElement: ElementRef) {
+    // This will be called when a new location is added
+    setTimeout(() => {
+      this.initAutocompleteForInput(inputElement, index);
+    }, 100);
+  }
+
+  // Helper method to add a new location
   addLocation() {
-    const newId = this.table_arr.length + 1;
-    this.table_arr.push({
-      id: newId,
-      location_name: `Location ${newId}`,
-      adit_voice_hardware: false,
-      adit_pay_hardware: false,
-      package_type: 'Standard',
-      grandstream_grp2616_qty: 2,
-      grandstream_grp2613_qty: 0,
-      grandstream_dp720_qty: 0,
-      grp_2616_wall_mount_qty: 0,
-      grp_2613_wall_mount_qty: 0,
-      headset_adapter_qty: 0,
-      bbpos_wispos_qty: 0,
-      bbpos_edock_qty: 0,
-      granstrem_grp_2613_type: 100,
-      granstrem_dp_720_type: 100,
-      hardware_total: 0
-    });
-    this.calculateTotal();
+    this.locations.push(this.createLocationFormGroup());
+    
+    // The ViewChildren changes subscription will handle the autocomplete initialization
+    // No need to manually initialize here
   }
 
-  // Method to remove location
+  // Helper method to remove a location
   removeLocation(index: number) {
-    if (this.table_arr.length > 1) {
-      this.table_arr.splice(index, 1);
-      this.calculateTotal();
+    // Clean up the autocomplete instance
+    if (this.autocompleteInstances[index]) {
+      google.maps.event.clearInstanceListeners(this.autocompleteInstances[index]);
+      delete this.autocompleteInstances[index];
     }
+    
+    this.locations.removeAt(index);
+    
+    // Re-index the remaining autocomplete instances
+    const newInstances: any[] = [];
+    this.autocompleteInstances.forEach((instance, i) => {
+      if (i < index) {
+        newInstances[i] = instance;
+      } else if (i > index) {
+        newInstances[i - 1] = instance;
+      }
+    });
+    this.autocompleteInstances = newInstances;
+  }
+
+  private updateLocationFormGroup(locationFormGroup: FormGroup, place: any) {
+    // Extract place information
+    const placeId = place.place_id;
+    const name = place.name || '';
+    const address = place.formatted_address || '';
+    const rating = place.rating || 0;
+    const reviews = place.user_ratings_total || 0;
+    let website = place.website || '';
+    
+    // Clean website URL
+    if (website !== '') {
+      const queryIndex = website.indexOf('?');
+      if (queryIndex !== -1) {
+        website = website.substring(0, queryIndex);
+      }
+    }
+    
+    // Update basic fields
+    locationFormGroup.patchValue({
+      practice_name: name,
+      website_url: website,
+      practice_phone: place.formatted_phone_number || ''
+    });
+    
+    // Parse address components
+    let address1 = '';
+    
+    if (place.address_components) {
+      for (const component of place.address_components) {
+        const addressType = component.types[0];
+        
+        switch (addressType) {
+          case 'locality':
+            const city = component.long_name;
+            locationFormGroup.patchValue({
+              practice_city: city,
+              location_name: city
+            });
+            break;
+            
+          case 'administrative_area_level_1':
+            locationFormGroup.patchValue({
+              practice_state: component.long_name
+            });
+            break;
+            
+          case 'street_number':
+            address1 += component.long_name;
+            break;
+            
+          case 'route':
+            address1 = address1 + ' ' + component.long_name;
+            break;
+            
+          case 'subpremise':
+            locationFormGroup.patchValue({
+              practice_address2: component.long_name
+            });
+            break;
+            
+          case 'postal_code':
+            locationFormGroup.patchValue({
+              practice_zip: component.short_name
+            });
+            break;
+            
+          case 'country':
+            locationFormGroup.patchValue({
+              practice_country: component.short_name
+            });
+            break;
+        }
+      }
+    }
+    
+    // Set the constructed address
+    locationFormGroup.patchValue({
+      practice_address1: address1.trim()
+    });
+    
+    // Get coordinates
+    if (place.geometry && place.geometry.location) {
+      const lat = place.geometry.location.lat();
+      const lng = place.geometry.location.lng();
+      
+      locationFormGroup.patchValue({
+        searchLocation_lat: lat,
+        searchLocation_lng: lng
+      });
+    }
+    
+    // Set Google My Business data
+    locationFormGroup.patchValue({
+      current_place_id: placeId,
+      gmb_name: name,
+      gmb_rating: rating,
+      gmb_reviews: reviews,
+      gmb_address: address
+    });
   }
 }

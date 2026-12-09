@@ -25,6 +25,8 @@ import { ExpiredPageComponent } from './pages/forms/pre-agreement-form/expired-p
 import { PaymentThankYouComponent } from './pages/forms/payment-thank-you/payment-thank-you.component';
 import { UserAccountSetupComponent } from './pages/forms/user-account-setup/user-account-setup.component';
 import { PdfViewerComponent } from './pages/forms/your-order/pdf-viewer.component';
+import { TechStackComparisonComponent } from './pages/forms/in-person-lead-form/tech-stack-comparison/tech-stack-comparison.component';
+import { PreAgreementFormResellerComponent } from './pages/forms/pre-agreement-form-reseller/pre-agreement-form-reseller.component';
 export const routes: Routes = [
   {
     path: '',
@@ -69,6 +71,12 @@ export const routes: Routes = [
      canActivate:[AuthGuard],
      data: { permission: 'add_agreements' }
   },
+   {
+    path:'tech-stack-form/:agreementId',
+    component:TechStackComparisonComponent,
+     canActivate:[AuthGuard],
+     data: { permission: 'add_agreements' }
+  },
   {
     path:'pre-agreement-welcome',
     component:PreAgreementWelcomeComponent,
@@ -78,6 +86,12 @@ export const routes: Routes = [
   {
     path:'pre-agreement-form',
     component:PreAgreementFormComponent,
+     canActivate:[AuthGuard],
+     data: { permission: 'add_agreements' }
+  },
+   {
+    path:'pre-agreement-form-reseller',
+    component:PreAgreementFormResellerComponent,
      canActivate:[AuthGuard],
      data: { permission: 'add_agreements' }
   },

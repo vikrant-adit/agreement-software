@@ -1,0 +1,423 @@
+.container{
+    background-color: var(--background-color);
+    h1{
+        text-align: center;
+        color: var(--primary-color);
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 32px;
+    }
+    .form-container {
+        background-color: white;
+        width: 70vw;
+        margin: 20px auto;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin: 0 auto;
+        max-width: 1400px;
+        form{
+            display: flex;
+            flex-direction: column;
+        }
+
+      }
+      .preagree-formbox {
+        background: #fff;
+        border-radius: 18px;
+        padding: 32px 24px 24px 24px;
+      }
+      .form-section {
+        width: 100%;
+      }
+      .row.fields-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 32px;
+        margin-bottom: 16px;
+      }
+      .col-lg-6.field-col,
+      .col-md-6.field-col,
+      .col-sm-12.field-col,
+      .col-xl-4.bundleprice-fieldcol {
+        flex: 1 1 45%;
+        min-width: 320px;
+        // margin-bottom: 12px;
+      }
+      @media (max-width: 900px) {
+        .col-lg-6.field-col,
+        .col-md-6.field-col,
+        .col-sm-12.field-col,
+        .col-xl-4.bundleprice-fieldcol {
+          min-width: 100%;
+          flex-basis: 100%;
+        }
+      }
+      mat-form-field {
+        width: 100%;
+        background: transparent;
+        margin-bottom: 0;
+      }
+      mat-label, .mat-form-field-label {
+        color: #00263a !important;
+        font-size: 1.1rem;
+        font-weight: 500;
+        opacity: 0.85;
+      }
+      
+      input[matInput], mat-select {
+        font-size: 1.1rem;
+        color: #00263a;
+        background: transparent;
+      }
+      
+      input[matInput]::placeholder {
+        color: #b3d1e7;
+        opacity: 1;
+      }
+      
+      mat-error {
+        color: #e53935;
+        font-size: 0.95em;
+        margin-top: 4px;
+      }
+      
+      h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #00263a;
+        margin: 32px 0 16px 0;
+      }
+      
+      h4 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #00263a;
+        margin-bottom: 16px;
+      }
+      .form-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        align-items: center;
+        
+        .upload {      
+          h4 {
+            margin: 0;
+              font-size: 16px;
+              color: var(--secondary-color);
+              margin-bottom: 2px;
+          }
+          .file-upload-label{
+            padding: 5px;
+            // margin-right: 5px;
+            border-right: 1px solid var(--secondary-color);
+            border-bottom: 1px solid var(--secondary-color);
+            &:hover {
+              background-color: #d0d2d3; // Darker blue on hover
+          }
+          }
+          .file-upload-container {
+              display: flex;
+              align-items: center;
+              gap: 10px; // Space between elements
+          }
+      
+          .file-upload-name {
+              color: #666;
+              padding: 5px;
+              font-size: 16px;
+              border-bottom: 1px solid var(--secondary-color);
+          }
+      
+          input[type="file"] {
+              display: none; // Hide the default file input
+          }
+      }
+      .sample_file{
+        span{
+          color: #144fc7;
+          font-size: 18px;
+          cursor: pointer;
+          &:hover{
+            text-decoration: underline;
+          }
+        }
+      }
+      }
+      .form-row > * {
+        flex: 1;
+        margin-right: 10px;
+      }
+      .form-row > *:last-child {
+        margin-right: 0;
+      }
+      mat-checkbox {
+        margin-right: 20px;
+      }
+      span{
+        width: 100%;
+        text-align: center;
+        button{
+            width: 20rem;
+            font-size: 18px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+      }
+}
+.pricing-section {
+  width: 100%;
+  margin-top: 32px;
+
+  .checkbox {
+    margin-bottom: 16px;
+  }
+
+  .form-grid {
+    display: flex;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+  .form-field {
+    width: 100%;
+    // mat-form-field{
+    // input{
+    //   overflow: visible;
+    // }
+    // }
+  }
+
+.monthly-fieldgroup,
+.annual-fieldgroup {
+  gap: 32px 24px;
+  margin-bottom: 32px;
+}
+
+.bundleprice-fieldcol {
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.techbundle-fields,
+.anlyticbundle-fields {
+  background: #eaf2ff;
+  border-radius: 12px;
+  padding: 24px 24px 12px 24px;
+  margin-bottom: 0;
+  box-shadow: none;
+}
+
+.analytics_pricing,
+.analytics_pricing_adv {
+  background: #fff7ed !important;
+}
+
+.advance_analytics_pricing .anlyticbundle-fields {
+  background: #eafff6 !important;
+}
+
+.bundlepricefield-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2a4e9c;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.analytics_pricing .bundlepricefield-title,
+.analytics_pricing_adv .bundlepricefield-title {
+  color: #ff9900;
+}
+
+.advance_analytics_pricing .bundlepricefield-title {
+  color: #1bc58d;
+}
+
+.techbundle-fields,
+.anlyticbundle-fields {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.price-fieldcol {
+  margin-top: 8px;
+}
+
+mat-form-field {
+  background: transparent;
+  margin-bottom: 0;
+}
+
+mat-label, .mat-form-field-label {
+  font-size: 1rem;
+  color: #222;
+  font-weight: 400;
+}
+
+input[matInput] {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #222;
+  background: transparent;
+}
+
+input[matInput]::placeholder {
+  color: #b3d1e7;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .monthly-fieldgroup,
+  .annual-fieldgroup {
+    flex-direction: column;
+    gap: 16px 0;
+  }
+  .bundleprice-fieldcol {
+    min-width: 100%;
+  }
+}
+
+// --- Pricing Section Container ---
+.pricing-section {
+  width: 100%;
+  margin-top: 32px;
+}
+
+// --- Group of pricing cards (monthly or annual) ---
+.pricing-cards-group {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+// --- Row for each payment period (monthly/annual) ---
+.pricing-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+.pricing-row-title {
+  flex-basis: 100%;
+  margin-bottom: 8px;
+}
+
+// --- Individual pricing card ---
+.pricing-card {
+  flex: 1 1 30%;
+  min-width: 320px;
+  background: #eaf2ff;
+  border-radius: 12px;
+  padding: 24px 24px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+}
+
+// --- Tech Bundle Card ---
+.tech-bundle-card {
+  background: #eaf2ff;
+  .pricing-card-title { color: #2a4e9c; }
+}
+
+// --- Analytics Bundle Card ---
+.analytics-bundle-card {
+  background: #fff7ed;
+  .pricing-card-title { color: #ff9900; }
+}
+
+// --- Advanced Analytics Card ---
+.advanced-analytics-card {
+  background: #eafff6;
+  .pricing-card-title { color: #1bc58d; }
+}
+
+// --- Card inner content ---
+.pricing-card-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+}
+
+.pricing-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.pricing-card-content {
+  margin-top: 8px;
+}
+
+// --- Pricing input field ---
+.pricing-input {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #222;
+  background: transparent;
+}
+
+mat-form-field {
+  width: 100%;
+  background: transparent;
+  margin-bottom: 0;
+}
+
+mat-label, .mat-form-field-label {
+  font-size: 1rem;
+  color: #222;
+  font-weight: 400;
+}
+
+input[matInput]::placeholder {
+  color: #b3d1e7;
+  opacity: 1;
+}
+
+mat-error {
+  color: #e53935;
+  font-size: 0.95em;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .pricing-row {
+    flex-direction: column;
+    gap: 16px 0;
+  }
+  .pricing-card {
+    min-width: 100%;
+  }
+}
+
+.preagreeform-sbmitbtn {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+
+  .button[type="submit"] {
+    background: linear-gradient(90deg, #ff9900 0%, #ff7a00 100%);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    padding: 16px 48px;
+    cursor: pointer;
+    margin-left: 0;
+    box-shadow: 0 2px 8px 0 rgba(255, 122, 0, 0.12);
+    transition: background 0.2s;
+
+    &:hover {
+      background: linear-gradient(90deg, #ff7a00 0%, #ff9900 100%);
+    }
+  }
+}

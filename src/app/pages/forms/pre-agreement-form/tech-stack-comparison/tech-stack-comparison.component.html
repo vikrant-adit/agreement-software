@@ -57,27 +57,46 @@
         <div class="tech_selecter">
           <label class="provider-label" for="reminder_recall">
             Reminder/Recall?
-            </label>
-          <button mat-raised-button color="primary" class="copyBtn" (click)="copyValue('patient_texting', 'reminder_recall')">
-            Copy 
+          </label>
+          <button
+            mat-raised-button
+            color="primary"
+            class="copyBtn"
+            (click)="copyValue('patient_texting', 'reminder_recall')"
+          >
+            Copy
           </button>
           <input
             class="select-provider"
-            (click)="openSelectProvider('Reminders & Recall?', 'reminder_recall')"
+            (click)="
+              openSelectProvider('Reminders & Recall?', 'reminder_recall')
+            "
             placeholder="Select"
             type="text"
             id="reminder_recall"
             formControlName="reminder_recall"
           />
           <span>$</span>
-          <input class="select-price" type="number" id="reminder_recall_price" formControlName="reminder_recall_price"/>
+          <input
+            class="select-price"
+            type="number"
+            id="reminder_recall_price"
+            formControlName="reminder_recall_price"
+          />
           <span>/mo</span>
         </div>
 
         <div class="tech_selecter">
-          <label class="provider-label" for="digital_forms">Digital Forms?</label>
-          <button mat-raised-button color="primary" class="copyBtn" (click)="copyValue('patient_texting', 'digital_forms')">
-            Copy 
+          <label class="provider-label" for="digital_forms"
+            >Digital Forms?</label
+          >
+          <button
+            mat-raised-button
+            color="primary"
+            class="copyBtn"
+            (click)="copyValue('patient_texting', 'digital_forms')"
+          >
+            Copy
           </button>
           <input
             class="select-provider"
@@ -103,8 +122,18 @@
             for="treatment_presentation_payment_plans"
             >Treatment Presentations & Payment Plans?</label
           >
-          <button mat-raised-button color="primary" class="copyBtn" (click)="copyValue('patient_texting', 'treatment_presentation_payment_plans')">
-            Copy 
+          <button
+            mat-raised-button
+            color="primary"
+            class="copyBtn"
+            (click)="
+              copyValue(
+                'patient_texting',
+                'treatment_presentation_payment_plans'
+              )
+            "
+          >
+            Copy
           </button>
           <input
             class="select-provider"
@@ -133,8 +162,13 @@
           <label class="provider-label" for="current_payment_provider"
             >Current Payments Provider?</label
           >
-          <button mat-raised-button color="primary" class="copyBtn" (click)="copyValue('patient_texting', 'current_payment_provider')">
-            Copy 
+          <button
+            mat-raised-button
+            color="primary"
+            class="copyBtn"
+            (click)="copyValue('patient_texting', 'current_payment_provider')"
+          >
+            Copy
           </button>
           <input
             class="select-provider"
@@ -161,8 +195,13 @@
 
         <div class="tech_selecter">
           <label class="provider-label" for="review">Reviews?</label>
-          <button mat-raised-button color="primary" class="copyBtn" (click)="copyValue('patient_texting', 'review')">
-            Copy 
+          <button
+            mat-raised-button
+            color="primary"
+            class="copyBtn"
+            (click)="copyValue('patient_texting', 'review')"
+          >
+            Copy
           </button>
           <input
             class="select-provider"
@@ -184,9 +223,15 @@
 
         <div class="tech_selecter">
           <label class="provider-label" for="online_scheduling"
-            >Online Scheduling?</label>
-          <button mat-raised-button color="primary" class="copyBtn" (click)="copyValue('patient_texting', 'online_scheduling')">
-            Copy 
+            >Online Scheduling?</label
+          >
+          <button
+            mat-raised-button
+            color="primary"
+            class="copyBtn"
+            (click)="copyValue('patient_texting', 'online_scheduling')"
+          >
+            Copy
           </button>
           <input
             class="select-provider"
@@ -210,8 +255,13 @@
 
         <div class="tech_selecter">
           <label class="provider-label" for="mass_texting">Mass Texting?</label>
-          <button mat-raised-button color="primary" class="copyBtn" (click)="copyValue('patient_texting', 'mass_texting')">
-            Copy 
+          <button
+            mat-raised-button
+            color="primary"
+            class="copyBtn"
+            (click)="copyValue('patient_texting', 'mass_texting')"
+          >
+            Copy
           </button>
           <input
             class="select-provider"
@@ -235,8 +285,13 @@
           <label class="provider-label" for="mass_emailing"
             >Mass Emailing?</label
           >
-          <button mat-raised-button color="primary" class="copyBtn" (click)="copyValue('patient_texting', 'mass_emailing')">
-            Copy 
+          <button
+            mat-raised-button
+            color="primary"
+            class="copyBtn"
+            (click)="copyValue('patient_texting', 'mass_emailing')"
+          >
+            Copy
           </button>
           <input
             class="select-provider"
@@ -312,7 +367,9 @@
       </form>
       <div class="total">
         <div>
-          <button mat-raised-button (click)="reset()" type="button">Reset</button>
+          <button mat-raised-button (click)="reset()" type="button">
+            Reset
+          </button>
         </div>
         <div>
           <span>Total Tech Stack Spend&nbsp;&nbsp;:&nbsp;&nbsp;</span>
@@ -373,21 +430,26 @@
             So You're Spending <span>${{ totalCost }}</span> Per Month On
           </h2>
         </div>
-        
+
         <!-- Provider logos section -->
         <div class="provider-logos">
-          @for(provider of getUniqueProvidersWithImages(); track provider.name) {
-            <div class="provider-logo-item">
-              @if(provider.name=='AT&T'){
-                <p>{{ provider.name }}</p>
-              }@else {
-                <img [src]="'https://demo.enfolytics.com/'+provider.imageUrl" [alt]="provider.name" width="70px" />
-              }
-              <!-- <p>{{ provider.name }}</p> -->
-            </div>
+          @for(provider of getUniqueProvidersWithImages(); track provider.name)
+          {
+          <div class="provider-logo-item">
+            @if(provider.name=='AT&T'){
+            <p>{{ provider.name }}</p>
+            }@else {
+            <img
+              [src]="'https://demo.enfolytics.com/' + provider.imageUrl"
+              [alt]="provider.name"
+              width="70px"
+            />
+            }
+            <!-- <p>{{ provider.name }}</p> -->
+          </div>
           }
         </div>
-        
+
         <!-- If no provider images found, show default logo -->
         <!-- @if(getUniqueProvidersWithImages().length === 0) {
           <div class="logo-img">
@@ -398,7 +460,7 @@
             />
           </div>
         } -->
-        
+
         <!-- Rest of your existing code... -->
         <div class="gaps-in-your-tech">
           <div class="head">
@@ -407,9 +469,9 @@
               alt=""
             />
             <h2>Current Gaps in Your Tech Stack</h2>
-            <button mat-raised-button type="button" (click)="expand=!expand">
-              <mat-icon>{{expand?'add_circle':'remove_circle'}}</mat-icon>
-               {{expand?'Expand':'Collapse'}}
+            <button mat-raised-button type="button" (click)="expand = !expand">
+              <mat-icon>{{ expand ? "add_circle" : "remove_circle" }}</mat-icon>
+              {{ expand ? "Expand" : "Collapse" }}
             </button>
           </div>
           <div class="techs">
@@ -417,94 +479,87 @@
               <h3 class="heading">Communications</h3>
               <div class="communication">
                 @for (column of communicationsList; track column) {
-                  @if(column.value){
-                    <p class="gapNames">
-                      <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
-                    </p>
-                  }@else {
-                    @if(!expand){
-                      <p class="gapNames" style="opacity: 0.5;">
-                        <mat-icon style="color: var(--secondary-color);">check_circle_outline</mat-icon> {{ column.text }}
-                      </p>
-                    }
-                  }
-                }
+                @if(column.value){
+                <p class="gapNames">
+                  <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
+                </p>
+                }@else { @if(!expand){
+                <p class="gapNames" style="opacity: 0.5">
+                  <mat-icon style="color: var(--secondary-color)"
+                    >check_circle_outline</mat-icon
+                  >
+                  {{ column.text }}
+                </p>
+                } } }
               </div>
             </div>
             <div class="batch">
               <h3 class="heading">Operations</h3>
               <div class="operations">
-                @for (column of operations; track column) {
-               @if(column.value){
-                    <p class="gapNames">
-                      <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
-                    </p>
-                  }@else {
-                    @if(!expand){
-                      <p class="gapNames" style="opacity: 0.5;">
-                        <mat-icon style="color: var(--secondary-color);">check_circle_outline</mat-icon> {{ column.text }}
-                      </p>
-                    }
-                    
-                  }
-                }
+                @for (column of operations; track column) { @if(column.value){
+                <p class="gapNames">
+                  <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
+                </p>
+                }@else { @if(!expand){
+                <p class="gapNames" style="opacity: 0.5">
+                  <mat-icon style="color: var(--secondary-color)"
+                    >check_circle_outline</mat-icon
+                  >
+                  {{ column.text }}
+                </p>
+                } } }
               </div>
             </div>
             <div class="batch">
               <h3 class="heading">Analytics</h3>
               <div class="analytics">
-                @for (column of analytics; track column) {
-               @if(column.value){
-                    <p class="gapNames">
-                      <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
-                    </p>
-                  }@else {
-                    @if(!expand){
-                      <p class="gapNames" style="opacity: 0.5;">
-                        <mat-icon style="color: var(--secondary-color);">check_circle_outline</mat-icon> {{ column.text }}
-                      </p>
-                    }
-                    
-                  }
-                }
+                @for (column of analytics; track column) { @if(column.value){
+                <p class="gapNames">
+                  <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
+                </p>
+                }@else { @if(!expand){
+                <p class="gapNames" style="opacity: 0.5">
+                  <mat-icon style="color: var(--secondary-color)"
+                    >check_circle_outline</mat-icon
+                  >
+                  {{ column.text }}
+                </p>
+                } } }
               </div>
             </div>
             <div class="batch">
               <h3 class="heading">Mobile</h3>
               <div class="mobile">
-                @for (column of mobile; track column) {
-               @if(column.value){
-                    <p class="gapNames">
-                      <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
-                    </p>
-                  }@else {
-                    @if(!expand){
-                      <p class="gapNames" style="opacity: 0.5;">
-                        <mat-icon style="color: var(--secondary-color);">check_circle_outline</mat-icon> {{ column.text }}
-                      </p>
-                    }
-                    
-                  }
-                }
+                @for (column of mobile; track column) { @if(column.value){
+                <p class="gapNames">
+                  <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
+                </p>
+                }@else { @if(!expand){
+                <p class="gapNames" style="opacity: 0.5">
+                  <mat-icon style="color: var(--secondary-color)"
+                    >check_circle_outline</mat-icon
+                  >
+                  {{ column.text }}
+                </p>
+                } } }
               </div>
             </div>
             <div class="batch">
               <h3 class="heading">Verification</h3>
               <div class="verifications">
                 @for (column of verifications; track column) {
-               @if(column.value){
-                    <p class="gapNames">
-                      <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
-                    </p>
-                  }@else {
-                    @if(!expand){
-                      <p class="gapNames" style="opacity: 0.5;">
-                        <mat-icon style="color: var(--secondary-color);">check_circle_outline</mat-icon> {{ column.text }}
-                      </p>
-                    }
-                    
-                  }
-                }
+                @if(column.value){
+                <p class="gapNames">
+                  <mat-icon>check_circle_outline</mat-icon> {{ column.text }}
+                </p>
+                }@else { @if(!expand){
+                <p class="gapNames" style="opacity: 0.5">
+                  <mat-icon style="color: var(--secondary-color)"
+                    >check_circle_outline</mat-icon
+                  >
+                  {{ column.text }}
+                </p>
+                } } }
               </div>
             </div>
           </div>

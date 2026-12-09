@@ -43,7 +43,7 @@ export class PaymentThankYouComponent {
      this.route.params.subscribe(params => {
       this.agreementId = params['agreementId'];
     });
-    // this.getDealData();
+    this.getDealData();
   }
   getDealData(){
       console.log('Deal ID:', this.agreementId);
@@ -142,11 +142,11 @@ export class PaymentThankYouComponent {
   private handleFailure(agreementId: string): void {
     this.isLoading = false;
     this.showFailureMessage = true;
-
-    setTimeout(() => {
-      this.crmDataService.clearStorageData();
-      this.crmDataService.navigateToExternal(`https://go.adit.com/agreement/${agreementId}`);
-    }, 2000);
+    console.log("error");
+    // setTimeout(() => {
+    //   this.crmDataService.clearStorageData();
+    //   this.crmDataService.navigateToExternal(`https://go.adit.com/agreement/${agreementId}`);
+    // }, 2000);
   }
 
   /**

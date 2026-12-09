@@ -42,7 +42,7 @@ export class HeaderComponent implements OnInit {
     
     // List all agreement-related route patterns
     const agreementPatterns = [
-      '/agreement/',     // Standard agreement route
+      '/agreement/', '/tech-stack-form/'    // Standard agreement route
     ];
     
     // Check if any pattern matches the current URL

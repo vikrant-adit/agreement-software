@@ -5,7 +5,6 @@ import { PermissionsComponent } from './permissions.component';
 describe('PermissionsComponent', () => {
   let component: PermissionsComponent;
   let fixture: ComponentFixture<PermissionsComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PermissionsComponent]

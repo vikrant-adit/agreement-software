@@ -1,0 +1,467 @@
+<div class="container">
+  <app-header style="position: sticky; top: 0; z-index: 2"></app-header>
+
+  <!-- Start: Pre-Agreement Form -->
+  <h1>Pre-Agreement Form</h1>
+  <div class="form-container">
+    <div class="preagree-formbox active">
+      <form [formGroup]="agreementForm" (ngSubmit)="onSubmit()">
+        <div class="form-section">
+          <div class="row fields-group">
+            <!-- Agreement Type -->
+            <div class="col-lg-6 field-col">
+              <mat-form-field appearance="fill">
+                <mat-label>Agreement Type*</mat-label>
+                <mat-select formControlName="reseller_agreement_type">
+                  @for(option of agreementTypeOptions; track option) {
+                    <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                  }
+                </mat-select>
+                @if(hasFieldError('reseller_agreement_type')) {
+                  <mat-error>{{ getFieldError('reseller_agreement_type') }}</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <!-- Client Type -->
+            <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+              <mat-form-field appearance="fill">
+                <mat-label>New or Existing Client?*</mat-label>
+                <mat-select formControlName="sales_person_client">
+                  @for(option of clientTypeOptions; track option) {
+                    <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                  }
+                </mat-select>
+                @if(hasFieldError('sales_person_client')) {
+                  <mat-error>{{ getFieldError('sales_person_client') }}</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <!-- Currency -->
+            <div class="col-lg-6 field-col" [class.readonly_select]="readonlyClass">
+              <mat-form-field appearance="fill">
+                <mat-label>
+                  {{ readonlyClass === '' ? 'Select Currency*' : 'Price in Currency' }}
+                </mat-label>
+                <mat-select formControlName="currency_type">
+                  @for(option of currencyOptions; track option) {
+                    <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                  }
+                </mat-select>
+                @if(hasFieldError('currency_type')) {
+                  <mat-error>{{ getFieldError('currency_type') }}</mat-error>
+                }
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Practice Details -->
+          <div class="preagreeform-block reseller-form">
+            <h3 [class.hidediv]="hideClass">Practice Details</h3>
+            <div class="row fields-group">
+              <!-- Practice Name -->
+               @if(!hideClass) {
+                  <div class="col-lg-6 field-col">
+                <mat-form-field appearance="fill">
+                  <mat-label>Practice Name*</mat-label>
+                  <input matInput type="text" formControlName="resellr_practice_name"  />
+                  @if(hasFieldError('resellr_practice_name')) {
+                    <mat-error>{{ getFieldError('resellr_practice_name') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+              }
+            
+
+              <!-- practice Email -->
+              <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>Practice Email*</mat-label>
+                  <input matInput type="text" formControlName="resellr_contact_email" />
+                  @if(hasFieldError('resellr_contact_email')) {
+                    <mat-error>{{ getFieldError('resellr_contact_email') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+                <!-- poc Email -->
+            <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>POC Email*</mat-label>
+                  <input matInput type="text" formControlName="resellr_poc_email" />
+                  @if(hasFieldError('resellr_poc_email')) {
+                    <mat-error>{{ getFieldError('resellr_poc_email') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+              <!-- Address Line 1 -->
+              <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>Practice Address Line 1*</mat-label>
+                  <input matInput type="text" formControlName="resellr_practice_address1"  />
+                  @if(hasFieldError('resellr_practice_address1')) {
+                    <mat-error>{{ getFieldError('resellr_practice_address1') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- Address Line 2 -->
+              <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>Practice Address Line 2</mat-label>
+                  <input matInput type="text" formControlName="resellr_practice_address2"  />
+                  @if(hasFieldError('resellr_practice_address2')) {
+                    <mat-error>{{ getFieldError('resellr_practice_address2') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- City -->
+              <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>City*</mat-label>
+                  <input matInput type="text" formControlName="resellr_city"  />
+                  @if(hasFieldError('resellr_city')) {
+                    <mat-error>{{ getFieldError('resellr_city') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- State -->
+              <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>State*</mat-label>
+                  <input matInput type="text" formControlName="resellr_state"  />
+                  @if(hasFieldError('resellr_state')) {
+                    <mat-error>{{ getFieldError('resellr_state') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- Office Phone -->
+              <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>Office Phone Number*</mat-label>
+                  <input matInput type="text" formControlName="resellr_office_phone"  />
+                  @if(hasFieldError('resellr_office_phone')) {
+                    <mat-error>{{ getFieldError('resellr_office_phone') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- Office Website -->
+              <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>Office Website</mat-label>
+                  <input matInput type="text" formControlName="resellr_office_website"  />
+                  @if(hasFieldError('resellr_office_website')) {
+                    <mat-error>{{ getFieldError('resellr_office_website') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- Industry -->
+              <div class="col-lg-6 field-col">
+                <mat-form-field appearance="fill">
+                  <mat-label>Practice Industry*</mat-label>
+                  <mat-select formControlName="practice_industry">
+                    @for(option of industryOptions; track option) {
+                      <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                    }
+                  </mat-select>
+                  @if(hasFieldError('practice_industry')) {
+                    <mat-error>{{ getFieldError('practice_industry') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- Multi Locations -->
+              <div class="col-lg-6 field-col">
+                <mat-form-field appearance="fill">
+                  <mat-label>Multiple Locations?*</mat-label>
+                  <mat-select formControlName="reseller_multi_locations">
+                    @for(option of multiLocationOptions; track option) {
+                      <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                    }
+                  </mat-select>
+                  @if(hasFieldError('reseller_multi_locations')) {
+                    <mat-error>{{ getFieldError('reseller_multi_locations') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- Promotion Type -->
+              <!-- <div
+                id="promotion_field"
+                class="col-md-6 field-col"
+                [class.hidediv]="resellerAgreementType !== 'Show All 3 Packages'"
+              >
+                <mat-form-field appearance="fill">
+                  <mat-label>Promotion Type</mat-label>
+                  <mat-select formControlName="sales_person_promotion_type">
+                    @for(option of promotionTypeOptions; track option) {
+                      <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                    }
+                  </mat-select>
+                  @if(hasFieldError('sales_person_promotion_type')) {
+                    <mat-error>{{ getFieldError('sales_person_promotion_type') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div> -->
+
+              <!-- PMS -->
+              <div class="col-lg-6 field-col" [class.hidediv]="hideClass">
+                <mat-form-field appearance="fill">
+                  <mat-label>Practice Management Software (PMS)*</mat-label>
+                  <mat-select formControlName="practice_ehr">
+                    @for(option of pmsEhrOptions; track option) {
+                      <mat-option [value]="option.value" [class]="option.class">{{ option.label }}</mat-option>
+                    }
+                  </mat-select>
+                  @if(hasFieldError('practice_ehr')) {
+                    <mat-error>{{ getFieldError('practice_ehr') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <!-- Account ID (shown when agreement exists) -->
+              <div
+                class="col-lg-6 field-col"
+                [class.hidediv]="hideClass"
+                id="account_id_div"
+                [style.display]="agreement ? 'block' : 'none'"
+              >
+                <mat-form-field appearance="fill">
+                  <mat-label>
+                    {{ agreement?.sales_person_client === 'New' ? 'Account ID' : 'Account ID*' }}
+                  </mat-label>
+                  <input
+                    matInput
+                    type="text"
+                    formControlName="sales_person_account_id"
+                    autocomplete="off"
+                    placeholder="Account ID"
+                  />
+                  <mat-hint>This is the Adit Account that the new location would be added to.</mat-hint>
+                  @if(hasFieldError('sales_person_account_id')) {
+                    <mat-error>{{ getFieldError('sales_person_account_id') }}</mat-error>
+                  }
+                </mat-form-field>
+                <small id="sales_person_account_id_success" class="form-text text-success"></small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing Section -->
+          <div class="pricing-section">
+            <div class="pricing-cards-group">
+              <!-- Paid Monthly -->
+              <div class="pricing-row">
+                <div class="pricing-row-title"><h4>Paid Monthly</h4></div>
+
+                <!-- Tech Bundle -->
+                <div class="pricing-card tech-bundle-card">
+                  <div class="pricing-card-inner">
+                    <strong class="pricing-card-title">Tech Bundle</strong>
+                    <div class="pricing-card-content">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Discounted Tech Bundle Price</mat-label>
+                        <input
+                          matInput
+                          class="pricing-input"
+                          type="text"
+                          formControlName="monthly_discnt_tech_bundle_price"
+                         
+                          autocomplete="off"
+                        />
+                        @if(hasFieldError('monthly_discnt_tech_bundle_price')) {
+                          <mat-error>{{ getFieldError('monthly_discnt_tech_bundle_price') }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Analytics Bundle -->
+                <div class="pricing-card analytics-bundle-card">
+                  <div class="pricing-card-inner">
+                    <strong class="pricing-card-title">Analytics Bundle</strong>
+                    <div class="pricing-card-content">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Discounted Analytics Bundle Price</mat-label>
+                        <input
+                          matInput
+                          class="pricing-input"
+                          type="text"
+                          formControlName="monthly_discnt_analytic_bundle_price"
+                         
+                          autocomplete="off"
+                        />
+                        @if(hasFieldError('monthly_discnt_analytic_bundle_price')) {
+                          <mat-error>{{ getFieldError('monthly_discnt_analytic_bundle_price') }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Advanced Analytics -->
+                <div class="pricing-card advanced-analytics-card">
+                  <div class="pricing-card-inner">
+                    <strong class="pricing-card-title">Advanced Analytics</strong>
+                    <div class="pricing-card-content">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Discounted Advanced Analytics Bundle Price</mat-label>
+                        <input
+                          matInput
+                          class="pricing-input"
+                          type="text"
+                          formControlName="monthly_discnt_advanced_analytic_price"
+                         
+                          autocomplete="off"
+                        />
+                        @if(hasFieldError('monthly_discnt_advanced_analytic_price')) {
+                          <mat-error>{{ getFieldError('monthly_discnt_advanced_analytic_price') }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paid Annually -->
+              <div class="pricing-row">
+                <div class="pricing-row-title"><h4>Paid Annually</h4></div>
+
+                <!-- Tech Bundle -->
+                <div class="pricing-card tech-bundle-card">
+                  <div class="pricing-card-inner">
+                    <strong class="pricing-card-title">Tech Bundle</strong>
+                    <div class="pricing-card-content">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Discounted Tech Bundle Price</mat-label>
+                        <input
+                          matInput
+                          class="pricing-input"
+                          type="text"
+                          formControlName="annual_discnt_tech_bundle_price"
+                
+                          autocomplete="off"
+                        />
+                        @if(hasFieldError('annual_discnt_tech_bundle_price')) {
+                          <mat-error>{{ getFieldError('annual_discnt_tech_bundle_price') }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Analytics Bundle -->
+                <div class="pricing-card analytics-bundle-card">
+                  <div class="pricing-card-inner">
+                    <strong class="pricing-card-title">Analytics Bundle</strong>
+                    <div class="pricing-card-content">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Discounted Analytics Bundle Price</mat-label>
+                        <input
+                          matInput
+                          class="pricing-input"
+                          type="text"
+                          formControlName="annual_discnt_analytic_bundle_price"
+                         
+                          autocomplete="off"
+                        />
+                        @if(hasFieldError('annual_discnt_analytic_bundle_price')) {
+                          <mat-error>{{ getFieldError('annual_discnt_analytic_bundle_price') }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Advanced Analytics -->
+                <div class="pricing-card advanced-analytics-card">
+                  <div class="pricing-card-inner">
+                    <strong class="pricing-card-title">Advanced Analytics</strong>
+                    <div class="pricing-card-content">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Discounted Advanced Analytics Price</mat-label>
+                        <input
+                          matInput
+                          class="pricing-input"
+                          type="text"
+                          formControlName="annual_discnt_advanced_analytic_price"
+                         
+                          autocomplete="off"
+                        />
+                        @if(hasFieldError('annual_discnt_advanced_analytic_price')) {
+                          <mat-error>{{ getFieldError('annual_discnt_advanced_analytic_price') }}</mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Activation Fee -->
+              <div class="row">
+               
+                  <mat-form-field appearance="fill">
+                    <mat-label>Activation Fee</mat-label>
+                    <input
+                      matInput
+                      class="pricing_cls"
+                      type="text"
+                      formControlName="activation_fee"
+                      autocomplete="off"
+                     
+                    />
+                    @if(hasFieldError('activation_fee')) {
+                      <mat-error>{{ getFieldError('activation_fee') }}</mat-error>
+                    }
+                  </mat-form-field>
+     
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Buttons -->
+          <div class="preagreeform-sbmitbtn">
+            <!-- <input type="hidden" formControlName="g-recaptcha-response" />
+            <input type="hidden" name="action" value="validate_captcha" />
+            <input type="hidden" [value]="agreement?.agreement_id" /> -->
+
+            @if(agreement?.agreement_id) {
+              @if(agreement?.status === 'Pending') {
+                <div class="preagreeform-btngroup">
+                  <button mat-raised-button class="button preagreeform-declinbtn" type="button" (click)="declineAgreement()">Decline</button>
+                  <button mat-raised-button class="button preagreeform-apprvbtn" type="button" (click)="approveAgreement()">Approve</button>
+                </div>
+              } @else {
+                <button mat-raised-button class="button" type="button" (click)="updatePresentation()">Update Presentation</button>
+              }
+            } @else {
+              <button mat-raised-button class="button" type="submit">Submit For Approval</button>
+            }
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- End: Pre-Agreement Form -->
+</div>
+
+<!-- PMS Error Modal (unchanged) -->
+<!-- <div class="modal fade pms-error-popup" id="noanalytics_pms" data-bs-keyboard="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content pms-error-main">
+      <i class="pms-error-closebtn icon-Close" data-bs-dismiss="modal" aria-label="Close"></i>
+      <div class="pms-error-innr pms-error-error">
+        <div class="pms-error-icon">
+          <img src="assets/images/error-icon.svg" alt="PMS - Error" width="87" height="87" />
+        </div>
+        <p>Practice Analytics module is currently not available on this PMS.</p>
+      </div>
+    </div>
+  </div>
+</div> -->

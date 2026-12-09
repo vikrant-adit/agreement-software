@@ -63,6 +63,11 @@ export class OnlineFormAgreementService {
       catchError(this.handleError)
     );
   }
+    addTechStackForLead(formdata:any,agreementId:any): Observable<any> {
+    return this.http.post<any>(this.baseUrl+'/leads/store-tech-stack-lead-data/'+agreementId, formdata).pipe(
+      catchError(this.handleError)
+    );
+  }
 
   // Handle errors
   private handleError(error: HttpErrorResponse) {

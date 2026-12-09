@@ -91,6 +91,7 @@ export class ViewAgreementComponent implements OnInit, AfterViewInit, OnDestroy 
 
   whichPackageToShow: any;
   showtechStackGap: boolean = true;
+  showOnlyTechStackInFullView: boolean = false;
   subscriptionPriceMonthly!: number;
   subscriptionPriceAnnually!: number;
   //pricing objects
@@ -230,8 +231,36 @@ export class ViewAgreementComponent implements OnInit, AfterViewInit, OnDestroy 
     this.agreementId = this.activeRoute.snapshot.params['agreementId'];
 
     this.agreementService.getAgreement(this.agreementId).subscribe((res) => {
-      if(res.data.status=='Completed'){
-        this.router.navigate(['/agreement/' + this.agreementId]);
+      // if(res.data.status=='Completed'){
+      //   this.router.navigate(['/agreement/' + this.agreementId]);
+      // }
+          if (res.data.displayTechStackComparison == false) {
+        this.showtechStackGap = false;
+      } else {
+        this.showtechStackGap = true;
+         let featuresArray:any[]=[]
+        if(res.data.techStackData!=null){
+        if(res.data.techStackData.length>0){
+        featuresArray = res.data.techStackData.features;
+         this.totalCost= res.data.techStackData.tech_stack_total_prices;
+        }
+        }
+      
+       
+        console.log(featuresArray, 'featuresArray', communicationsList);
+        this.updateArrayWithFeatures(this.communicationsList, featuresArray);
+        this.updateArrayWithFeatures(this.operations, featuresArray);
+        this.updateArrayWithFeatures(this.analytics, featuresArray);
+        this.updateArrayWithFeatures(this.mobile, featuresArray);
+        
+      }
+      if(res.data.displayPricing==false){
+        if(res.data.displayTechStackComparison==true){
+        this.showOnlyTechStackInFullView=true
+        }
+        return
+      }else{
+        this.showOnlyTechStackInFullView=false
       }
       const includedKeys = [
         'analyticAnnual',
@@ -289,6 +318,7 @@ export class ViewAgreementComponent implements OnInit, AfterViewInit, OnDestroy 
               label: this.formatKeyToLabel(prefix),
             };
           }
+
         });
       if(responseData.no_of_days>0 && responseData.no_of_days!=null){
         this.no_of_days = responseData.no_of_days;
@@ -622,20 +652,7 @@ export class ViewAgreementComponent implements OnInit, AfterViewInit, OnDestroy 
         this.whichPackageToShow = responseData.sales_person_promotion_type;
       }
       
-      if (responseData.displayTechStackComparison == false) {
-        this.showtechStackGap = false;
-      } else {
-        this.showtechStackGap = true;
-         let featuresArray:any[]=[]
-        // if(responseData.techStackData.length>0){
-        featuresArray = responseData.techStackData.features;
-         this.totalCost= responseData.techStackData.tech_stack_total_prices;
-        // }
-      
-       
-        console.log(featuresArray, 'featuresArray', communicationsList);
-        this.updateArrayWithFeatures(this.communicationsList, featuresArray);
-      }
+  
     if(responseData.hardwareOrders && responseData.hardwareOrders.length > 0) {
       // Initialize the default hardware counts if not already done
       if (!this.hardware_counts) {
@@ -1680,22 +1697,30 @@ ngOnDestroy() {
     return null;
   }
 
-  getNextPaymentDate(): string {
-    const currentDate = new Date();
-    if (this.isAnnually) {
-      currentDate.setFullYear(currentDate.getFullYear() + 1); // Add 1 year
-    } else {
-      currentDate.setMonth(currentDate.getMonth() + 1); // Add 1 month
-    }
 
-    // Format the date as "MMM DD, YYYY"
-    const options: Intl.DateTimeFormatOptions = {
-      month: 'short',
-      day: '2-digit',
-      year: 'numeric',
-    };
-    return currentDate.toLocaleDateString('en-US', options).toUpperCase();
+getNextPaymentDate(): string {
+  const currentDate = new Date();
+
+  if (this.isAnnually) {
+    currentDate.setFullYear(currentDate.getFullYear() + 1); // Add 1 year
+  } else {
+    currentDate.setMonth(currentDate.getMonth() + 1); // Add 1 month
   }
+
+  // If no_of_days is provided, add that many days
+  if (this.no_of_days && !isNaN(this.no_of_days)) {
+    currentDate.setDate(currentDate.getDate() + this.no_of_days);
+  }
+
+  // Format the date as "MMM DD, YYYY"
+  const options: Intl.DateTimeFormatOptions = {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+  };
+  return currentDate.toLocaleDateString('en-US', options).toUpperCase();
+}
+
 
   //disable hardware phones if the pacakge is adit lite
   disablePhones: boolean = false;

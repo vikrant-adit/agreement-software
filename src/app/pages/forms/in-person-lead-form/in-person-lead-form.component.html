@@ -30,12 +30,14 @@
             <mat-option value="{{ event.event_name }}">{{
               event.event_name
             }}</mat-option>
-
+            
             }
+            <mat-option value="test">Test_Event</mat-option>
           </mat-select>
+          
         </mat-form-field>
       </div>
-      <div class="form-row">
+      <!-- <div class="form-row">
         <mat-form-field appearance="fill">
           <mat-label>First Name</mat-label>
           <input matInput formControlName="first_name" />
@@ -50,37 +52,36 @@
           <mat-error> Last Name is required </mat-error>
           }
         </mat-form-field>
-      </div>
+      </div> -->
+         <!-- <div class="form-row"> -->
+        <mat-form-field appearance="fill">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="first_name" />
+          @if(practiceForm.get('first_name')?.hasError('required')){
+          <mat-error> Full Name is required </mat-error>
+          }
+        </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+        <mat-label>POC For Demo</mat-label>
+        <input matInput formControlName="poc_demo" />
+      </mat-form-field>
+      <!-- </div> -->
       <div class="form-row">
         <mat-form-field appearance="fill" class="full-width">
           <mat-label>Office Phone Number</mat-label>
           <input
             matInput
-            appPhoneNumberFormatter
+            appPhoneNumberFormatter 
             formControlName="office_phone_number"
           />
         </mat-form-field>
-        <!-- <mat-form-field appearance="fill">
-          <mat-label>Last Name</mat-label>
-          <input matInput formControlName="lastName">
-          @if(practiceForm.get('lastName')?.hasError('required')){
-            <mat-error>
-              Last Name is required
-            </mat-error>
-          }
-        
-        </mat-form-field> -->
-
         <mat-form-field appearance="fill" class="full-width">
           <mat-label>Office Email</mat-label>
           <input matInput formControlName="office_email" />
         </mat-form-field>
       </div>
 
-      <mat-form-field appearance="fill" class="full-width">
-        <mat-label>POC For Demo</mat-label>
-        <input matInput formControlName="poc_demo" />
-      </mat-form-field>
+  
       <div class="form-row">
         <mat-form-field appearance="fill" class="full-width">
           <mat-label>Personal Phone Number</mat-label>
@@ -110,22 +111,22 @@
         <mat-form-field appearance="fill" class="full-width">
           <mat-label>Practice Industry</mat-label>
           <mat-select formControlName="practiceIndustry">
-            <mat-option value="dental" (click)="dental_or_optometry = 'dental'"
+            <mat-option value="Dental" (click)="dental_or_optometry = 'Dental'"
               >Dental</mat-option
             >
             <mat-option
-              value="optometry"
-              (click)="dental_or_optometry = 'optometry'"
+              value="Optometry"
+              (click)="dental_or_optometry = 'Optometry'"
               >Optometry</mat-option
             >
             <mat-option
-              value="orthodontic"
-              (click)="dental_or_optometry = 'orthodontic'"
+              value="Orthodontic"
+              (click)="dental_or_optometry = 'Orthodontic'"
               >Orthodontic</mat-option
             >
             <mat-option
-              value="chiropractic"
-              (click)="dental_or_optometry = 'chiropractic'"
+              value="Chiropractic"
+              (click)="dental_or_optometry = 'Chiropractic'"
               >Chiropractic</mat-option
             >
           </mat-select>
@@ -133,11 +134,11 @@
         <mat-form-field appearance="fill" class="full-width">
           <mat-label>Select PMS</mat-label>
           <mat-select formControlName="practice_ehr">
-            @if(dental_or_optometry!=''){ @if(dental_or_optometry=='optometry'){
+            @if(dental_or_optometry!=''){ @if(dental_or_optometry=='Optometry'){
             <mat-option value="CrystalPM">CrystalPM</mat-option>
             <mat-option value="OfficeMate">OfficeMate</mat-option>
             <mat-option value="RevolutionEHR">RevolutionEHR</mat-option>
-            }@else if(dental_or_optometry=='dental') {
+            }@else if(dental_or_optometry=='Dental') {
             <mat-option value="AbelDent">AbelDent</mat-option>
             <mat-option value="ClearDent">ClearDent</mat-option>
             <mat-option value="Curve">Curve</mat-option>
@@ -150,14 +151,15 @@
             <mat-option value="PracticeWorks">PracticeWorks</mat-option>
             <mat-option value="Practice Web">Practice Web</mat-option>
             <mat-option value="Tracker">Tracker</mat-option>
-            }@else if(dental_or_optometry=='chiropractic') {
+            }@else if(dental_or_optometry=='Chiropractic') {
             <mat-option value="chiroTouch">ChiroTouch</mat-option>
-            }@else if(dental_or_optometry=='orthodontic') {
+            }@else if(dental_or_optometry=='Orthodontic') {
             <mat-option value="cloud9">Cloud9</mat-option>
             <mat-option value="dolphin">Dolphin</mat-option>
             <mat-option value="ortho2Edge">Ortho2Edge</mat-option>
             <mat-option value="orthoTrac">OrthoTrac</mat-option>
-            } }@else {
+            } 
+          }@else {
             <mat-option value=" " disabled>Select Practice Industry</mat-option>
             }
                  <mat-option value="other">Other</mat-option>
@@ -171,10 +173,7 @@
         }
         <mat-form-field appearance="fill" class="full-width">
           <mat-label>Select Currency</mat-label>
-          <mat-select
-            formControlName="currency"
-            (selectionChange)="updatePricingForCurrency($event.value)"
-          >
+          <mat-select formControlName="currency" (selectionChange)="updatePricingForCurrency($event.value)">
             <mat-option value="USD">USD</mat-option>
             <mat-option value="CAD">CAD</mat-option>
           </mat-select>

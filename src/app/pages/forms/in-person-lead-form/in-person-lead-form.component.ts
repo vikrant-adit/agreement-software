@@ -62,7 +62,7 @@ export class InPersonLeadFormComponent implements OnInit {
       selectedPackageName: [''],
       medium: ['In-person'],
       newOrExistingClient: ['New'],
-      lead_source: ['Eventz'],
+      lead_source: ['Eventz'], 
       pricingDetails: this.createPricingFormGroup(),
     });
   }
@@ -142,22 +142,23 @@ export class InPersonLeadFormComponent implements OnInit {
     if (this.practiceForm.valid) {
       console.log(this.practiceForm.value);
       // Handle form submission here
-      this.onlineFormService
-        .addInPersonFormData(this.practiceForm.value)
-        .subscribe(
-          (res: any) => {
-            if (res && res.success === false && res.message) {
-              alert(res.message); // Show alert if lead already exists or any error message
-            } else {
-           this.router.navigate(['/view-agreement/' + res.data.agreementId]);
-              console.log(res);
-            }
-          },
-          (error: any) => {
-            alert('An error occurred while submitting the form.');
-            console.error(error);
-          }
-        );
+      // this.onlineFormService
+      //   .addInPersonFormData(this.practiceForm.value)
+      //   .subscribe(
+      //     (res: any) => {
+      //       if (res && res.success === false && res.message) {
+      //         alert(res.message); // Show alert if lead already exists or any error message
+      //       } else {
+      //      this.router.navigate(['/view-agreement/' + res.data.agreementId]);
+      //         console.log(res);
+      //       }
+      //     },
+      //     (error: any) => {
+      //       alert('An error occurred while submitting the form.');
+      //       console.error(error);
+      //     }
+      //   );
+      this.router.navigate(['/view-agreement']);
     }
   }
   getEventz() {
