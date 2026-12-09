@@ -35,7 +35,6 @@ import {
   analytics,
 } from '../tech-stack-comparison/tech-stack-gaps';
 import { OnlineFormAgreementService } from '../../../../../services/online form/online-form-agreement.service';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { PhoneNumberFormatterDirective } from '../../../../../directives/phone-number-formatter.directive';
 import { ChoosePackagesComponent } from './multiple-choose-packages/choose-packages.component';
 import Swal from 'sweetalert2';
@@ -47,7 +46,6 @@ import { CardDetailsComponent } from './card-details/card-details.component';
 @Component({
     selector: 'app-view-agreement-multiple',
     imports: [
-        SweetAlert2Module,
         MatDialogModule,
         MatTooltipModule,
         ReactiveFormsModule,

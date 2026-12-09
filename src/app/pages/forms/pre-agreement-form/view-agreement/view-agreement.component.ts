@@ -15,7 +15,6 @@ import { ChangeDetectorRef } from '@angular/core';
 import {  ReactiveFormsModule,  FormsModule,  FormGroup,  FormBuilder,  Validators,  FormArray,} from '@angular/forms';
 import {  verifications,  communicationsList,  mobile,  operations,  analytics,} from '../tech-stack-comparison/tech-stack-gaps';
 import { OnlineFormAgreementService } from '../../../../../services/online form/online-form-agreement.service';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { PhoneNumberFormatterDirective } from '../../../../../directives/phone-number-formatter.directive';
 import { ChoosePackagesComponent } from './choose-packages/choose-packages.component';
 import Swal from 'sweetalert2';
@@ -26,7 +25,7 @@ import { CardDetailsComponent } from '../view-agreement-multiple/card-details/ca
 declare var google: any;
 @Component({
     selector: 'app-view-agreement',
-    imports: [SweetAlert2Module, MatTooltipModule, ReactiveFormsModule, FormsModule, MatButtonModule, MatDividerModule, MatIconModule, HeaderComponent, MatFormFieldModule, MatInputModule, MatSelectModule, MatTabsModule, ChoosePackagesComponent, PhoneNumberFormatterDirective,
+    imports: [MatTooltipModule, ReactiveFormsModule, FormsModule, MatButtonModule, MatDividerModule, MatIconModule, HeaderComponent, MatFormFieldModule, MatInputModule, MatSelectModule, MatTabsModule, ChoosePackagesComponent, PhoneNumberFormatterDirective,
     ],
     templateUrl: './view-agreement.component.html',
     styleUrl: './view-agreement.component.scss'

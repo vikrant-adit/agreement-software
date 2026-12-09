@@ -190,9 +190,9 @@
     <mat-form-field class="field" appearance="fill">
       <mat-label> Organization Name</mat-label>
       <input type="text" [(ngModel)]="organization_name" name="organization_name" required matInput />
-      <mat-error *ngIf="acceptTermsAndConditions && !organization_name">
-        Organization Name is required
-      </mat-error>
+      @if (acceptTermsAndConditions && !organization_name) {
+        <mat-error>Organization Name is required</mat-error>
+      }
     </mat-form-field>
     <span>
       The Organization Name is the name your entire group of practices is
