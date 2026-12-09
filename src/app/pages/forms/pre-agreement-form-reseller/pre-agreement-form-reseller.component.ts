@@ -24,19 +24,18 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 
 @Component({
-  selector: 'app-pre-agreement-form-reseller',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    HeaderComponent,
-    MatInputModule,
-       MatSelectModule,
-    MatFormFieldModule,
-    ReactiveFormsModule,
-    FormsModule,
-  ],
-  templateUrl: './pre-agreement-form-reseller.component.html',
-  styleUrl: './pre-agreement-form-reseller.component.scss',
+    selector: 'app-pre-agreement-form-reseller',
+    imports: [
+        MatButtonModule,
+        HeaderComponent,
+        MatInputModule,
+        MatSelectModule,
+        MatFormFieldModule,
+        ReactiveFormsModule,
+        FormsModule,
+    ],
+    templateUrl: './pre-agreement-form-reseller.component.html',
+    styleUrl: './pre-agreement-form-reseller.component.scss'
 })
 export class PreAgreementFormResellerComponent {
   agreementForm: FormGroup;

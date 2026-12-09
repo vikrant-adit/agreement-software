@@ -6,11 +6,10 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { HeaderComponent } from "../../../header/header.component";
 @Component({
-  selector: 'app-pre-agreement-form-verification',
-  standalone: true,
-  imports: [MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, ReactiveFormsModule, HeaderComponent],
-  templateUrl: './pre-agreement-form-verification.component.html',
-  styleUrl: './pre-agreement-form-verification.component.scss'
+    selector: 'app-pre-agreement-form-verification',
+    imports: [MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, ReactiveFormsModule, HeaderComponent],
+    templateUrl: './pre-agreement-form-verification.component.html',
+    styleUrl: './pre-agreement-form-verification.component.scss'
 })
 export class PreAgreementFormVerificationComponent {
   packageForm: FormGroup;

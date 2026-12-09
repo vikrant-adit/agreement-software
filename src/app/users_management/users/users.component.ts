@@ -21,7 +21,6 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 @Component({
     selector: 'app-dashboard',
-    standalone: true,
     providers: [provideNativeDateAdapter()],
     imports: [DatePipe, HeaderComponent, MatIconModule, MatFormFieldModule, MatButtonModule, MatInputModule, MatToolbarModule, MatTableModule, MatPaginatorModule, MatSelectModule, MatDatepickerModule],
     templateUrl: './users.component.html',

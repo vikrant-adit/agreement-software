@@ -4,11 +4,10 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { PermissionsService } from '../../../../services/permissons/permissions.service';
 import { MatButtonModule } from '@angular/material/button';
 @Component({
-  selector: 'app-assign-permission',
-  standalone: true,
-  imports: [MatDialogModule,MatButtonModule,MatCheckboxModule],
-  templateUrl: './assign-permission.component.html',
-  styleUrl: './assign-permission.component.scss'
+    selector: 'app-assign-permission',
+    imports: [MatDialogModule, MatButtonModule, MatCheckboxModule],
+    templateUrl: './assign-permission.component.html',
+    styleUrl: './assign-permission.component.scss'
 })
 export class AssignPermissionComponent implements OnInit {
     readonly dialogRef = inject(MatDialogRef<AssignPermissionComponent>);

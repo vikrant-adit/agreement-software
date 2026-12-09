@@ -1,16 +1,15 @@
 import { Component, inject,OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators,FormsModule,ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
-import { CommonModule } from '@angular/common';
+
 import { OnlineFormAgreementService } from '../../../../../../services/online form/online-form-agreement.service';
 import {  MAT_DIALOG_DATA,  MatDialogModule,  MatDialogRef} from '@angular/material/dialog';
 import { Router } from '@angular/router';
 @Component({
-  selector: 'app-card-details',
-  standalone: true,
-  imports: [FormsModule,ReactiveFormsModule,MatInputModule,CommonModule],
-  templateUrl: './card-details.component.html',
-  styleUrl: './card-details.component.scss'
+    selector: 'app-card-details',
+    imports: [FormsModule, ReactiveFormsModule, MatInputModule],
+    templateUrl: './card-details.component.html',
+    styleUrl: './card-details.component.scss'
 })
 export class CardDetailsComponent implements OnInit{
   paymentForm!: FormGroup;

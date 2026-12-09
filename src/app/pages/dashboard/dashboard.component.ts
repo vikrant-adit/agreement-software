@@ -30,28 +30,27 @@ import { SelectColumnDialogComponent } from './select-column-dialog/select-colum
 
 import Swal from 'sweetalert2';
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  providers: [provideNativeDateAdapter()],
-  imports: [
-    DatePipe,
-    MatCheckboxModule,
-    MatDialogModule,
-    HeaderComponent,
-    MatIconModule,
-    MatFormFieldModule,
-    MatButtonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatInputModule,
-    MatToolbarModule,
-    MatTableModule,
-    MatPaginatorModule,
-    MatSelectModule,
-    MatDatepickerModule,
-  ],
-  templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss',
+    selector: 'app-dashboard',
+    providers: [provideNativeDateAdapter()],
+    imports: [
+        DatePipe,
+        MatCheckboxModule,
+        MatDialogModule,
+        HeaderComponent,
+        MatIconModule,
+        MatFormFieldModule,
+        MatButtonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        MatInputModule,
+        MatToolbarModule,
+        MatTableModule,
+        MatPaginatorModule,
+        MatSelectModule,
+        MatDatepickerModule,
+    ],
+    templateUrl: './dashboard.component.html',
+    styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent {
   constructor(

@@ -25,25 +25,24 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { debounceTime, distinctUntilChanged, filter } from 'rxjs';
 @Component({
-  selector: 'app-pre-agreement-form',
-  standalone: true,
-  imports: [
-    MatFormFieldModule,
-    MatDatepickerModule,
-    MatInputModule,
-    MatSelectModule,
-    MatCheckboxModule,
-    MatButtonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    HeaderComponent,
-    TechStackComparisonComponent,
-    ToastrModule,
-    MatProgressSpinnerModule
-  ],
-  templateUrl: './pre-agreement-form.component.html',
-  styleUrl: './pre-agreement-form.component.scss',
-  providers: [provideNativeDateAdapter(),DatePipe],
+    selector: 'app-pre-agreement-form',
+    imports: [
+        MatFormFieldModule,
+        MatDatepickerModule,
+        MatInputModule,
+        MatSelectModule,
+        MatCheckboxModule,
+        MatButtonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        HeaderComponent,
+        TechStackComparisonComponent,
+        ToastrModule,
+        MatProgressSpinnerModule
+    ],
+    templateUrl: './pre-agreement-form.component.html',
+    styleUrl: './pre-agreement-form.component.scss',
+    providers: [provideNativeDateAdapter(), DatePipe]
 })
 export class PreAgreementFormComponent implements OnInit {
   preAgreementForm: FormGroup;

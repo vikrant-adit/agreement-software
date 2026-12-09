@@ -4,11 +4,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { HeaderComponent } from '../../../header/header.component';
 @Component({
-  selector: 'app-pre-agreement-welcome',
-  standalone: true,
-  imports: [MatButtonModule, MatIconModule,HeaderComponent],
-  templateUrl: './pre-agreement-welcome.component.html',
-  styleUrl: './pre-agreement-welcome.component.scss'
+    selector: 'app-pre-agreement-welcome',
+    imports: [MatButtonModule, MatIconModule, HeaderComponent],
+    templateUrl: './pre-agreement-welcome.component.html',
+    styleUrl: './pre-agreement-welcome.component.scss'
 })
 export class PreAgreementWelcomeComponent {
   actions = [

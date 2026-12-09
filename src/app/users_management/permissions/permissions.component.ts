@@ -8,11 +8,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { AuthService } from '../../../services/auth.service';
 @Component({
-  selector: 'app-permissions',
-  standalone: true,
-  imports: [FormsModule,MatTabsModule, MatCheckboxModule, MatFormFieldModule, MatInputModule,MatButtonModule],
-  templateUrl: './permissions.component.html',
-  styleUrl: './permissions.component.scss'
+    selector: 'app-permissions',
+    imports: [FormsModule, MatTabsModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatButtonModule],
+    templateUrl: './permissions.component.html',
+    styleUrl: './permissions.component.scss'
 })
 export class PermissionsComponent {
   editPermId: number | null = null;

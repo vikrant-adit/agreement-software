@@ -35,7 +35,6 @@ import {
   analytics,
 } from '../tech-stack-comparison/tech-stack-gaps';
 import { OnlineFormAgreementService } from '../../../../../services/online form/online-form-agreement.service';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { PhoneNumberFormatterDirective } from '../../../../../directives/phone-number-formatter.directive';
 import { ChoosePackagesComponent } from './multiple-choose-packages/choose-packages.component';
 import Swal from 'sweetalert2';
@@ -45,27 +44,25 @@ import { PaymentCalculatorService } from '../../../../services/payment-calculato
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { CardDetailsComponent } from './card-details/card-details.component';
 @Component({
-  selector: 'app-view-agreement-multiple',
-  standalone: true,
-  imports: [
-    SweetAlert2Module,
-    MatDialogModule,
-    MatTooltipModule,
-    ReactiveFormsModule,
-    FormsModule,
-    MatButtonModule,
-    MatDividerModule,
-    MatIconModule,
-    HeaderComponent,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatTabsModule,
-    ChoosePackagesComponent,
-    PhoneNumberFormatterDirective,
-  ],
-  templateUrl: './view-agreement-multiple.component.html',
-  styleUrl: './view-agreement-multiple.component.scss',
+    selector: 'app-view-agreement-multiple',
+    imports: [
+        MatDialogModule,
+        MatTooltipModule,
+        ReactiveFormsModule,
+        FormsModule,
+        MatButtonModule,
+        MatDividerModule,
+        MatIconModule,
+        HeaderComponent,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatTabsModule,
+        ChoosePackagesComponent,
+        PhoneNumberFormatterDirective,
+    ],
+    templateUrl: './view-agreement-multiple.component.html',
+    styleUrl: './view-agreement-multiple.component.scss'
 })
 export class ViewAgreementMultipleComponent implements OnInit, AfterViewInit {
   signatureNeeded!: boolean;

@@ -6,11 +6,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { environment } from '../../../../environment';
 import { ActivatedRoute } from '@angular/router';
 @Component({
-  selector: 'app-user-account-setup',
-  standalone: true,
-  imports: [MatIconModule, ReactiveFormsModule, MatProgressSpinnerModule],
-  templateUrl: './user-account-setup.component.html',
-  styleUrl: './user-account-setup.component.scss'
+    selector: 'app-user-account-setup',
+    imports: [MatIconModule, ReactiveFormsModule, MatProgressSpinnerModule],
+    templateUrl: './user-account-setup.component.html',
+    styleUrl: './user-account-setup.component.scss'
 })
 export class UserAccountSetupComponent implements OnInit {
   userForm: FormGroup;

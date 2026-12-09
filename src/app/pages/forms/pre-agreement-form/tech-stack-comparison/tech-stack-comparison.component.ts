@@ -24,23 +24,22 @@ import { verifications,communicationsList,mobile,operations,analytics } from './
 
 type Pricing = { [key: string]: string };
 @Component({
-  selector: 'app-tech-stack-comparison',
-  standalone: true,
-  imports: [
-    MatIconModule,
-    MatButtonModule,
-    MatDialogModule,
-    MatAutocompleteModule,
-    MatInputModule,
-    MatCheckboxModule,
-    MatTabsModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatSelectModule,
-  ],
-  templateUrl: './tech-stack-comparison.component.html',
-  styleUrl: './tech-stack-comparison.component.scss',
+    selector: 'app-tech-stack-comparison',
+    imports: [
+        MatIconModule,
+        MatButtonModule,
+        MatDialogModule,
+        MatAutocompleteModule,
+        MatInputModule,
+        MatCheckboxModule,
+        MatTabsModule,
+        FormsModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatSelectModule,
+    ],
+    templateUrl: './tech-stack-comparison.component.html',
+    styleUrl: './tech-stack-comparison.component.scss'
 })
 export class TechStackComparisonComponent implements OnInit {
   techStackForm!: FormGroup;

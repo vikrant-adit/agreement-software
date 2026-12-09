@@ -8,11 +8,10 @@ import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import { MatSelectModule } from '@angular/material/select';
 import { FormsModule,ReactiveFormsModule } from '@angular/forms';
 @Component({
-  selector: 'app-system-setting',
-  standalone: true,
-  imports: [FormsModule,ReactiveFormsModule,MatInputModule,MatFormFieldModule,NgxMatSelectSearchModule,MatSelectModule],
-  templateUrl: './system-setting.component.html',
-  styleUrl: './system-setting.component.scss'
+    selector: 'app-system-setting',
+    imports: [FormsModule, ReactiveFormsModule, MatInputModule, MatFormFieldModule, NgxMatSelectSearchModule, MatSelectModule],
+    templateUrl: './system-setting.component.html',
+    styleUrl: './system-setting.component.scss'
 })
 export class SystemSettingComponent {
   users: any[] = [];

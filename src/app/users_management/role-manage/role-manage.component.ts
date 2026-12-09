@@ -8,11 +8,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { AssignPermissionComponent } from './assign-permission/assign-permission.component';
 import { AuthService } from '../../../services/auth.service';
 @Component({
-  selector: 'app-role-manage',
-  standalone: true,
-  imports: [FormsModule, MatButtonModule, MatInputModule,MatFormFieldModule],
-  templateUrl: './role-manage.component.html',
-  styleUrl: './role-manage.component.scss'
+    selector: 'app-role-manage',
+    imports: [FormsModule, MatButtonModule, MatInputModule, MatFormFieldModule],
+    templateUrl: './role-manage.component.html',
+    styleUrl: './role-manage.component.scss'
 })
 export class RoleManageComponent implements OnInit {
   roles: any[] = [];

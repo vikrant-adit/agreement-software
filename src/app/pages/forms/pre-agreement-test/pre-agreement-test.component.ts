@@ -31,24 +31,23 @@ import { debounceTime, distinctUntilChanged, filter } from 'rxjs';
 // Import the bundle configuration
 import { BundleField, BundleGroup, bundleGroups } from '../pre-agreement-form/bundle-config';
 @Component({
-  selector: 'app-pre-agreement-test',
-  standalone: true,
-  imports: [
-    MatFormFieldModule,
-    MatDatepickerModule,
-    MatInputModule,
-    MatSelectModule,
-    MatCheckboxModule,
-    MatButtonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    HeaderComponent,
-    ToastrModule,
-    MatProgressSpinnerModule
-  ],
-  templateUrl: './pre-agreement-test.component.html',
-  styleUrl: './pre-agreement-test.component.scss',
-  providers: [provideNativeDateAdapter(), DatePipe],
+    selector: 'app-pre-agreement-test',
+    imports: [
+        MatFormFieldModule,
+        MatDatepickerModule,
+        MatInputModule,
+        MatSelectModule,
+        MatCheckboxModule,
+        MatButtonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        HeaderComponent,
+        ToastrModule,
+        MatProgressSpinnerModule
+    ],
+    templateUrl: './pre-agreement-test.component.html',
+    styleUrl: './pre-agreement-test.component.scss',
+    providers: [provideNativeDateAdapter(), DatePipe]
 })
 export class PreAgreementTestComponent {
   preAgreementForm: FormGroup;

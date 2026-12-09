@@ -19,20 +19,19 @@ import { OnlineFormAgreementService } from '../../../../services/online form/onl
 import { Router } from '@angular/router';
 import { promotionPricing } from '../pre-agreement-form/pricingArr';
 @Component({
-  selector: 'app-in-person-lead-form',
-  standalone: true,
-  imports: [
-    PhoneNumberFormatterDirective,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatButtonModule,
-    ReactiveFormsModule,
-    HeaderComponent,
-    MatDialogModule,
-  ],
-  templateUrl: './in-person-lead-form.component.html',
-  styleUrl: './in-person-lead-form.component.scss',
+    selector: 'app-in-person-lead-form',
+    imports: [
+        PhoneNumberFormatterDirective,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatButtonModule,
+        ReactiveFormsModule,
+        HeaderComponent,
+        MatDialogModule,
+    ],
+    templateUrl: './in-person-lead-form.component.html',
+    styleUrl: './in-person-lead-form.component.scss'
 })
 export class InPersonLeadFormComponent implements OnInit {
   practiceForm: FormGroup;

@@ -8,18 +8,17 @@ import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { HeaderComponent } from '../../../header/header.component';
 @Component({
-  selector: 'app-reactivate-form',
-  standalone: true,
-  imports: [ HeaderComponent,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatButtonModule,
-    MatCardModule,
-    MatCheckboxModule,
-    ReactiveFormsModule],
-  templateUrl: './reactivate-form.component.html',
-  styleUrl: './reactivate-form.component.scss'
+    selector: 'app-reactivate-form',
+    imports: [HeaderComponent,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatButtonModule,
+        MatCardModule,
+        MatCheckboxModule,
+        ReactiveFormsModule],
+    templateUrl: './reactivate-form.component.html',
+    styleUrl: './reactivate-form.component.scss'
 })
 export class ReactivateFormComponent {
   reactivateForm: FormGroup;

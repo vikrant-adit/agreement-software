@@ -4,8 +4,9 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { OnlineFormAgreementService } from '../../../../services/online form/online-form-agreement.service';
 
 @Component({
-  selector: 'app-pdf-viewer',
-  template: `<iframe [src]="pdfUrl" width="100%" height="100%"></iframe>`,
+    selector: 'app-pdf-viewer',
+    template: `<iframe [src]="pdfUrl" width="100%" height="100%"></iframe>`,
+    standalone: false
 })
 export class PdfViewerComponent implements OnInit {
   pdfUrl: SafeResourceUrl | null = null;

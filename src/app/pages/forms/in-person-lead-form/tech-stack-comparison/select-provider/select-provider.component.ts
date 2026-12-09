@@ -13,11 +13,10 @@ import {
 } from '@angular/material/dialog';
 MatButtonModule
 @Component({
-  selector: 'app-select-provider',
-  standalone: true,
-  imports: [FormsModule,MatDialogModule,MatIconModule,MatButtonModule,MatRadioModule,MatFormFieldModule,MatInputModule],
-  templateUrl: './select-provider.component.html',
-  styleUrl: './select-provider.component.scss'
+    selector: 'app-select-provider',
+    imports: [FormsModule, MatDialogModule, MatIconModule, MatButtonModule, MatRadioModule, MatFormFieldModule, MatInputModule],
+    templateUrl: './select-provider.component.html',
+    styleUrl: './select-provider.component.scss'
 })
 export class SelectProviderComponent implements OnInit {
   verification_provider=[

@@ -8,19 +8,18 @@ import { MatCardModule } from '@angular/material/card';
 import { HeaderComponent } from "../../../header/header.component";
 
 @Component({
-  selector: 'app-upgrade-demo',
-  standalone: true,
-  imports: [
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatButtonModule,
-    MatCardModule,
-    ReactiveFormsModule,
-    HeaderComponent
-],
-  templateUrl: './upgrade-demo.component.html',
-  styleUrl: './upgrade-demo.component.scss'
+    selector: 'app-upgrade-demo',
+    imports: [
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatButtonModule,
+        MatCardModule,
+        ReactiveFormsModule,
+        HeaderComponent
+    ],
+    templateUrl: './upgrade-demo.component.html',
+    styleUrl: './upgrade-demo.component.scss'
 })
 export class UpgradeDemoComponent {
   upgradeForm: FormGroup;

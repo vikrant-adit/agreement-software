@@ -1,43 +1,45 @@
-<div 
-  class="modal fade" 
-  [class.show]="isOpen" 
+<div
+  class="modal fade"
+  [class.show]="isOpen"
   [style.display]="isOpen ? 'block' : 'none'"
   tabindex="-1"
   (keydown)="onKeyDown($event)"
   (click)="onBackdropClick($event)"
->
+  >
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content confirmpop-main">
       <i class="confirmpop-closebtn icon-Close" (click)="onClose()" aria-label="Close">×</i>
       <div class="confirmpop-info">
         <h3>{{ data.title }}</h3>
-        
-        <div class="row" *ngIf="data.showTextarea">
-          <textarea 
-            class="form-control" 
-            [placeholder]="data.textareaPlaceholder || 'Enter note...'"
-            [(ngModel)]="textareaValue"
-            rows="4"
-          ></textarea>
-        </div>
-        
+
+        @if (data.showTextarea) {
+          <div class="row">
+            <textarea
+              class="form-control"
+              [placeholder]="data.textareaPlaceholder || 'Enter note...'"
+              [(ngModel)]="textareaValue"
+              rows="4"
+            ></textarea>
+          </div>
+        }
+
         <p>{{ data.message }}</p>
-        
+
         <div class="confirmpop-btns">
-          <button 
-            class="button" 
+          <button
+            class="button"
             [class]="data.cancelButtonClass"
-            type="button" 
+            type="button"
             (click)="onCancel()"
-          >
+            >
             {{ data.cancelText }}
           </button>
-          <button 
-            class="button" 
+          <button
+            class="button"
             [class]="data.confirmButtonClass"
-            type="button" 
+            type="button"
             (click)="onConfirm()"
-          >
+            >
             {{ data.confirmText }}
           </button>
         </div>
