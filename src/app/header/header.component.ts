@@ -7,11 +7,10 @@ import { AuthService } from '../../services/auth.service';
 import { filter } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-header',
-  standalone: true,
-  imports: [MatIconModule, MatMenuModule, MatButtonModule],
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
+    selector: 'app-header',
+    imports: [MatIconModule, MatMenuModule, MatButtonModule],
+    templateUrl: './header.component.html',
+    styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
   currentRoute: string = '';

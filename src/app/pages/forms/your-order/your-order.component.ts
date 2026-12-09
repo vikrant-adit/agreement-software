@@ -13,22 +13,21 @@ import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 @Component({
-  selector: 'app-your-order',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    HeaderComponent,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatTabsModule,
-    MatDividerModule,
-    FormsModule,
-    DatePipe
-  ],
-  templateUrl: './your-order.component.html',
-  styleUrl: './your-order.component.scss'
+    selector: 'app-your-order',
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        HeaderComponent,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatTabsModule,
+        MatDividerModule,
+        FormsModule,
+        DatePipe
+    ],
+    templateUrl: './your-order.component.html',
+    styleUrl: './your-order.component.scss'
 })
 export class YourOrderComponent implements OnInit {
   private agreementService = inject(OnlineFormAgreementService);

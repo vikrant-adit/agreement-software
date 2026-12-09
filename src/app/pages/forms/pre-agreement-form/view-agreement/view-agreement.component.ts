@@ -25,12 +25,11 @@ import { CardDetailsComponent } from '../view-agreement-multiple/card-details/ca
 
 declare var google: any;
 @Component({
-  selector: 'app-view-agreement',
-  standalone: true,
-  imports: [ SweetAlert2Module, MatTooltipModule, ReactiveFormsModule, FormsModule, MatButtonModule, MatDividerModule, MatIconModule, HeaderComponent, MatFormFieldModule, MatInputModule, MatSelectModule,MatTabsModule,ChoosePackagesComponent,PhoneNumberFormatterDirective,
-  ],
-  templateUrl: './view-agreement.component.html',
-  styleUrl: './view-agreement.component.scss',
+    selector: 'app-view-agreement',
+    imports: [SweetAlert2Module, MatTooltipModule, ReactiveFormsModule, FormsModule, MatButtonModule, MatDividerModule, MatIconModule, HeaderComponent, MatFormFieldModule, MatInputModule, MatSelectModule, MatTabsModule, ChoosePackagesComponent, PhoneNumberFormatterDirective,
+    ],
+    templateUrl: './view-agreement.component.html',
+    styleUrl: './view-agreement.component.scss'
 })
 export class ViewAgreementComponent implements OnInit, AfterViewInit, OnDestroy {
   signatureNeeded!: boolean;

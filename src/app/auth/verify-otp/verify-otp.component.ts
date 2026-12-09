@@ -4,11 +4,10 @@ import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angula
 import { UserService } from '../../../services/users/user.service';
 
 @Component({
-  selector: 'app-verify-otp',
-  standalone: true,
-  imports: [ReactiveFormsModule],
-  templateUrl: './verify-otp.component.html',
-  styleUrl: './verify-otp.component.scss'
+    selector: 'app-verify-otp',
+    imports: [ReactiveFormsModule],
+    templateUrl: './verify-otp.component.html',
+    styleUrl: './verify-otp.component.scss'
 })
 export class VerifyOtpComponent {
   verifyOtpForm: FormGroup;

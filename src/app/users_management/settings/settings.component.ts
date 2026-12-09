@@ -6,11 +6,10 @@ import { SystemSettingComponent } from './system-setting/system-setting.componen
 import { PermissionsComponent } from '../permissions/permissions.component';
 import { UpdateAgreementDaysComponent } from './update-agreement-days-component/update-agreement-days-component.component';
 @Component({
-  selector: 'app-settings',
-  standalone: true,
-  imports: [HeaderComponent, UpdateAgreementDaysComponent, MatTabsModule, RoleManageComponent,PermissionsComponent,SystemSettingComponent],
-  templateUrl: './settings.component.html',
-  styleUrl: './settings.component.scss'
+    selector: 'app-settings',
+    imports: [HeaderComponent, UpdateAgreementDaysComponent, MatTabsModule, RoleManageComponent, PermissionsComponent, SystemSettingComponent],
+    templateUrl: './settings.component.html',
+    styleUrl: './settings.component.scss'
 })
 export class SettingsComponent {
 

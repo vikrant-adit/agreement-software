@@ -18,19 +18,18 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatExpansionModule} from '@angular/material/expansion';
 import { UserService } from '../../../services/users/user.service';
 @Component({
-  selector: 'app-profile',
-  standalone: true,
-   imports:[HeaderComponent,MatIconModule,MatCheckboxModule,MatExpansionModule,
-      MatFormFieldModule,
-      MatButtonModule,
-      FormsModule,
-      ReactiveFormsModule,
-      MatInputModule,
-      MatToolbarModule,
-      MatSelectModule,
-      MatDatepickerModule,],
-  templateUrl: './profile.component.html',
-  styleUrl: './profile.component.scss'
+    selector: 'app-profile',
+    imports: [HeaderComponent, MatIconModule, MatCheckboxModule, MatExpansionModule,
+        MatFormFieldModule,
+        MatButtonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        MatInputModule,
+        MatToolbarModule,
+        MatSelectModule,
+        MatDatepickerModule,],
+    templateUrl: './profile.component.html',
+    styleUrl: './profile.component.scss'
 })
 export class ProfileComponent  implements OnInit{
   userForm: FormGroup;

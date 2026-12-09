@@ -33,26 +33,25 @@ interface Permission {
 }
 
 @Component({
-  standalone: true,
-  imports: [
-    MatTooltipModule,
-    HeaderComponent,
-    MatIconModule,
-    MatCheckboxModule,
-    MatExpansionModule,
-    MatRadioModule,
-    MatFormFieldModule,
-    MatButtonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatInputModule,
-    MatToolbarModule,
-    MatSelectModule,
-    MatDatepickerModule,
-  ],
-  selector: 'app-create-user',
-  templateUrl: './create-user.component.html',
-  styleUrls: ['./create-user.component.scss'],
+    imports: [
+        MatTooltipModule,
+        HeaderComponent,
+        MatIconModule,
+        MatCheckboxModule,
+        MatExpansionModule,
+        MatRadioModule,
+        MatFormFieldModule,
+        MatButtonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        MatInputModule,
+        MatToolbarModule,
+        MatSelectModule,
+        MatDatepickerModule,
+    ],
+    selector: 'app-create-user',
+    templateUrl: './create-user.component.html',
+    styleUrls: ['./create-user.component.scss']
 })
 export class CreateUserComponent implements OnInit {
   userForm: FormGroup;

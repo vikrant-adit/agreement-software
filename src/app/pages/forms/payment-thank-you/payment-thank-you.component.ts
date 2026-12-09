@@ -3,11 +3,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CrmDataService,CRMUpdateResponse } from '../../../../services/crm service/crm.service';
 
 @Component({
-  selector: 'app-payment-thank-you',
-  standalone: true,
-  imports: [],
-  templateUrl: './payment-thank-you.component.html',
-  styleUrl: './payment-thank-you.component.scss'
+    selector: 'app-payment-thank-you',
+    imports: [],
+    templateUrl: './payment-thank-you.component.html',
+    styleUrl: './payment-thank-you.component.scss'
 })
 export class PaymentThankYouComponent {
  isLoading = false;

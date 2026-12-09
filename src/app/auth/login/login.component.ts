@@ -4,11 +4,10 @@ import { ReactiveFormsModule,FormGroup, FormControl,FormsModule, Validators } fr
 import { UserService } from '../../../services/users/user.service';
 import { ToastrService } from 'ngx-toastr';
 @Component({
-  selector: 'app-login',
-  standalone: true,
-  imports: [ReactiveFormsModule,FormsModule],
-  templateUrl: './login.component.html',
-  styleUrl: './login.component.scss'
+    selector: 'app-login',
+    imports: [ReactiveFormsModule, FormsModule],
+    templateUrl: './login.component.html',
+    styleUrl: './login.component.scss'
 })
 export class LoginComponent {
 private toaster = inject(ToastrService);

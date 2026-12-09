@@ -10,11 +10,10 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 @Component({
-  selector: 'app-choose-packages',
-  standalone: true,
-  imports: [MatIconModule, MatButtonModule],
-  templateUrl: './choose-packages.component.html',
-  styleUrl: './choose-packages.component.scss',
+    selector: 'app-choose-packages',
+    imports: [MatIconModule, MatButtonModule],
+    templateUrl: './choose-packages.component.html',
+    styleUrl: './choose-packages.component.scss'
 })
 export class ChoosePackagesComponent implements OnInit {
   @Output() totalAnnually = new EventEmitter<Number>();

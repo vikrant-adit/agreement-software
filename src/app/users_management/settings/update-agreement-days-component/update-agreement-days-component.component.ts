@@ -4,11 +4,10 @@ import { OnlineFormAgreementService } from '../../../../services/online form/onl
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-update-agreement-days-component',
-  standalone: true,
-  imports: [ReactiveFormsModule],
-  templateUrl: './update-agreement-days-component.component.html',
-  styleUrl: './update-agreement-days-component.component.scss'
+    selector: 'app-update-agreement-days-component',
+    imports: [ReactiveFormsModule],
+    templateUrl: './update-agreement-days-component.component.html',
+    styleUrl: './update-agreement-days-component.component.scss'
 })
 export class UpdateAgreementDaysComponent implements OnInit {
   agreementForm!: FormGroup;

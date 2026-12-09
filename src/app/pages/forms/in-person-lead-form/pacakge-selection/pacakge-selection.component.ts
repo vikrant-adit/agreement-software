@@ -15,20 +15,19 @@ import { promotionPricing } from '../../pre-agreement-form/pricingArr';
 import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
-  selector: 'app-pacakge-selection',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    FormsModule,
-    CommonModule,
-    MatIconModule,
-    MatButtonModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-  ],
-  templateUrl: './pacakge-selection.component.html',
-  styleUrl: './pacakge-selection.component.scss',
+    selector: 'app-pacakge-selection',
+    imports: [
+        ReactiveFormsModule,
+        FormsModule,
+        CommonModule,
+        MatIconModule,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+    ],
+    templateUrl: './pacakge-selection.component.html',
+    styleUrl: './pacakge-selection.component.scss'
 })
 export class PacakgeSelectionComponent implements OnInit {
   packageControl = new FormControl('Event');

@@ -21,22 +21,20 @@ export interface columns {
   selected: boolean;
 }
 @Component({
-  selector: 'app-select-column-dialog',
-  standalone: true,
-  imports: [
-    MatFormFieldModule,
-    DragDropModule,
-    MatInputModule,
-    MatButtonModule,
-    MatCheckboxModule,
-    MatDialogContent,
-    MatDialogActions,
-    MatDialogClose,
-    MatIconModule
-  ],
-  templateUrl: './select-column-dialog.component.html',
-  styleUrl: './select-column-dialog.component.scss',
-  // changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-select-column-dialog',
+    imports: [
+        MatFormFieldModule,
+        DragDropModule,
+        MatInputModule,
+        MatButtonModule,
+        MatCheckboxModule,
+        MatDialogContent,
+        MatDialogActions,
+        MatDialogClose,
+        MatIconModule
+    ],
+    templateUrl: './select-column-dialog.component.html',
+    styleUrl: './select-column-dialog.component.scss'
 })
 export class SelectColumnDialogComponent implements OnInit{
   readonly dialogRef = inject(MatDialogRef<SelectColumnDialogComponent>);

@@ -6,11 +6,10 @@ import { OnlineFormAgreementService } from '../../../../../../services/online fo
 import {  MAT_DIALOG_DATA,  MatDialogModule,  MatDialogRef} from '@angular/material/dialog';
 import { Router } from '@angular/router';
 @Component({
-  selector: 'app-card-details',
-  standalone: true,
-  imports: [FormsModule,ReactiveFormsModule,MatInputModule,CommonModule],
-  templateUrl: './card-details.component.html',
-  styleUrl: './card-details.component.scss'
+    selector: 'app-card-details',
+    imports: [FormsModule, ReactiveFormsModule, MatInputModule, CommonModule],
+    templateUrl: './card-details.component.html',
+    styleUrl: './card-details.component.scss'
 })
 export class CardDetailsComponent implements OnInit{
   paymentForm!: FormGroup;

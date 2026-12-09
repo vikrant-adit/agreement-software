@@ -13,23 +13,21 @@ import {  ReactiveFormsModule,  FormsModule,  FormGroup,  FormBuilder, FormArray
 declare var google: any;
 
 @Component({
-  selector: 'app-practice-form',
-  templateUrl: './view.html',
-  styleUrls: ['./view.scss'],
-  standalone: true,
-  imports:[
-    MatButtonModule,
-    MatIconModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
-    MatTabsModule,
-    MatDividerModule,
-    MatTooltipModule,
-    ReactiveFormsModule,
-    FormsModule,
-    
-  ]
+    selector: 'app-practice-form',
+    templateUrl: './view.html',
+    styleUrls: ['./view.scss'],
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatTabsModule,
+        MatDividerModule,
+        MatTooltipModule,
+        ReactiveFormsModule,
+        FormsModule,
+    ]
 })
 export class PracticeFormComponent implements OnInit, AfterViewInit, OnDestroy {
   practiceData!: FormGroup;
